@@ -174,7 +174,7 @@ def cert_theorem1_cylinders_and_smooth():
         return arb_div(x.gamma() * y.gamma(), (x + y).gamma())
 
     smooth_table = {}
-    for s in [4, 5, 6, 8, 10]:
+    for s in [1, 2, 3, 4, 5, 6, 8, 10]:
         f1 = arb_from_frac(Fraction(1, 2 * s))
         f3 = arb_from_frac(Fraction(3, 2 * s))
         g1 = arb_from_frac(Fraction(1, s) + 1)
@@ -391,6 +391,10 @@ def cert_supplementary_analytic_bounds():
     C_exact = c1 * c2 * c3
     assert C_exact < arb_from_frac(Fraction(3, 2))
 
+    # Matching explicit lower constant c_low = (pi/2)^(1/4) * exp(-1/2) * exp(-pi/(8*e)) > 1/2
+    c_low = (arb_div(pi_a, flint.arb(2)) ** arb_from_frac(Fraction(1, 4))) * arb_from_frac(Fraction(-1, 2)).exp() * (arb_div(-pi_a, flint.arb(8) * e_a)).exp()
+    assert c_low > arb_from_frac(Fraction(1, 2))
+
     # E1(25) and E2(25) tail error bounds in Lemma 3.3 Step 3
     m = 25
     E1_25_exact = Fraction(m * (m + 1) * (2 ** (m - 1)), m - 2) * (Fraction(5, 19) ** (m - 2))
@@ -405,6 +409,7 @@ def cert_supplementary_analytic_bounds():
     return {
         "J2_P_at_361_25": str(P_val),
         "C_exact": C_exact.str(16),
+        "c_low_exact": c_low.str(16),
         "E1_25": arb_from_frac(E1_25_exact).str(12),
         "E2_25": E2_25.str(12),
     }

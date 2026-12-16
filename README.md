@@ -1,8 +1,8 @@
-# Refutation of Vaaler's 1979 Conjecture 6 and the Isotropic Section Conjecture in All Dimensions n >= 3
+# Refutation of Vaaler's 1979 Conjecture 6 and the Isotropic Section Conjecture for Codimension at Least Two
 
 Verification artifacts and pure-`Init` Lean 4.36.0 formalization accompanying:
 
-**Lluis Eriksson**, *Refutation of Vaaler's 1979 Conjecture 6 and the Isotropic Section Conjecture in All Dimensions n >= 3, Exact Convolution-Order Dichotomy, and Sharp Bathtub Rigidity* (December 2026).
+**Lluis Eriksson**, *Refutation of Vaaler's 1979 Conjecture 6 and the Isotropic Section Conjecture for Codimension at Least Two, Exact Convolution-Order Dichotomy, and Sharp Bathtub Rigidity* (December 2026).
 
 ## Main Results
 
@@ -29,7 +29,7 @@ Verification artifacts and pure-`Init` Lean 4.36.0 formalization accompanying:
 | 1. Zero-float exact Q + 60-dps FLINT-Arb | `python verify/verify_zero_float.py` | `AST_AUDIT=(0, 0, 0)`, `VERIFY_ZERO_FLOAT_ALL_PASS` |
 | 2. 55-digit independent `mpmath` check | `python verify/hp_check.py` | `HP_ALL_PASS` |
 | 3. Adversarial test suite | `pytest -v -W error tests/test_suite.py` | 9 passed, 0 warnings |
-| 4. Pure-`Init` Lean 4.36.0 (38 theorems) | `cd lean && lake build --wfail && lake env lean AuditAxioms.lean && lake env leanchecker --fresh VaalerConjecture` | `axioms <= {propext, Quot.sound}`, 0 `sorry`/`admit`/`native_decide` |
+| 4. Pure-`Init` Lean 4.36.0 (38 supporting lemmas) | `cd lean && lake build --wfail && lake env lean AuditAxioms.lean && lake env leanchecker --fresh VaalerConjecture` | `axioms <= {propext, Quot.sound}`, 0 `sorry`/`admit`/`native_decide` |
 
 ## License
 
