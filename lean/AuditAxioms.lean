@@ -1,0 +1,41 @@
+import VaalerConjecture
+
+#print axioms VaalerConjecture.pow_mul_cancel_nat
+#print axioms VaalerConjecture.product_section_cleared_denom
+#print axioms VaalerConjecture.nat_pow_lt_pow_all
+#print axioms VaalerConjecture.poct_area_exact
+#print axioms VaalerConjecture.poct_corner_x2_exact
+#print axioms VaalerConjecture.poct_int_x2_exact
+#print axioms VaalerConjecture.poct_isotropic_sq_denom
+#print axioms VaalerConjecture.poct_isotropic_sq_lt_cube
+#print axioms VaalerConjecture.poct_ratio_to_cube_exact
+#print axioms VaalerConjecture.poct_all_dim_refutation
+#print axioms VaalerConjecture.cross_polytope_B1_4_ratio
+#print axioms VaalerConjecture.cross_polytope_B1_4_lt_one
+#print axioms VaalerConjecture.poct_I_W1_exact
+#print axioms VaalerConjecture.poct_I_W2_exact
+#print axioms VaalerConjecture.poct_vol4_exact
+#print axioms VaalerConjecture.poct_chi3_denom
+#print axioms VaalerConjecture.poct_chi3_ratio_exact
+#print axioms VaalerConjecture.poct_chi3_gt_interval_sq
+#print axioms VaalerConjecture.poct_m3_compact_witness_delta_500
+#print axioms VaalerConjecture.conj6_dim_exponent_ge_third
+#print axioms VaalerConjecture.poct_m3_negative_control_delta_100
+#print axioms VaalerConjecture.j1_alternating_ratio_lt_one
+#print axioms VaalerConjecture.j1_partial_sum_at_19_5_exact
+#print axioms VaalerConjecture.j1_partial_sum_at_19_5_pos
+#print axioms VaalerConjecture.disk_m3_exact_beats_9_16
+#print axioms VaalerConjecture.cylinder_n3_k1_pi_gt_3
+#print axioms VaalerConjecture.exp_decay_base_lt_one
+#print axioms VaalerConjecture.ball_mono_m1_m2
+#print axioms VaalerConjecture.ball_mono_m2_m3
+#print axioms VaalerConjecture.stirling_diff_identity
+#print axioms VaalerConjecture.stirling_diff_bound
+#print axioms VaalerConjecture.all_m_main_gap_ge_25
+#print axioms VaalerConjecture.irwin_hall_m3_sq
+#print axioms VaalerConjecture.irwin_hall_m4_sq
+#print axioms VaalerConjecture.irwin_hall_m5_val
+#print axioms VaalerConjecture.irwin_hall_m6_val
+
+#print axioms VaalerConjecture.j2_lower_poly_at_19_5_exact
+#print axioms VaalerConjecture.delta_m_ge_25_margin

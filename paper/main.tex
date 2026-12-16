@@ -1,0 +1,809 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\def\UrlBreaks{\do\_\do\/\do\-\do\.}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Refutation of Vaaler's 1979 Conjecture 6 and the Isotropic Section Conjecture in All Dimensions n >= 3},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\intset}{\operatorname{int}}
+
+\title{Refutation of Vaaler's 1979 Conjecture~6 and the Isotropic Section Conjecture in All Dimensions $n \ge 3$, Exact Convolution-Order Dichotomy, and Sharp Bathtub Rigidity}
+\author{Lluis Eriksson\\
+\small\texttt{editor@airr.science}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In 1979, Jeffrey D. Vaaler proved that every $k$-dimensional central linear section of the unit-volume cube $[-1/2, 1/2]^n$ has $k$-dimensional volume at least $1$, settling a conjecture of Anton Good, and proposed in Section~5 of the same work a general mechanism for arbitrary origin-symmetric unit-volume convex bodies $Q \subset \R^n$: Conjecture~6 asserts that for every integer $m \ge 1$, the indicator $\mathbf{1}_Q$ is more peaked (in Kanter's sense) than the peak-normalized $m$-fold self-convolution $D_{\lambda_m}(\mathbf{1}_Q^{*m})$. Vaaler proved (Theorem~7, 1979) that Conjecture~6 implies both a Gaussian peakedness comparison against the covariance-matched Gaussian density and an affine-invariant section lower bound, whose isotropic specialization asserts that $\vol_k(K \cap H) \ge 1$ for every origin-symmetric isotropic convex body $K \subset \R^n$ and every $k$-dimensional subspace $H \subset \R^n$ ($1 \le k \le n$), restated as an open problem (Conjecture~20) in the 2023 survey of Nayar and Tkocz.
+
+We resolve Vaaler's Conjecture~6, Theorem~7, and the isotropic section conjecture across all dimensions and subspace codimensions:
+(1)~For every $n \ge 3$ and every $1 \le k \le n-2$ (codimension at least $2$), the isotropic section conjecture and Vaaler's affine-invariant inequality~(5.3) fail unconditionally. From an exact product-section identity $\vol_k(K \cap (\R^k \times \{0\})) = (L_{K_2}/L_{K_1})^{k(n-k)/n}$, the unconditional cylinder $K_{n,k} = [-a,a]^k \times r B_2^{n-k}$ satisfies $\vol_k(K_{n,k} \cap (\R^k \times \{0\})) < 1$ (starting at $(3/\pi)^{1/3} \approx 0.984745$ for $n=3, k=1$) and decays exponentially as $\Theta(n^{1/4})(6/(\pi e))^{n/8} \to 0$ along $k = \lfloor n/2 \rfloor$. We construct explicit algebraic-vertex unconditional polytopes with $(\vol_k)^n = (47/49)^k \in \Q \cap (0,1)$ from the integer-vertex octagon $P_{\mathrm{oct}} = \{|x| \le 2, |y| \le 2, |x|+|y| \le 3\}$ ($L_{P_{\mathrm{oct}}}^2 = 47/588 < 1/12$), as well as smooth strictly convex real-analytic non-product counterexamples $K_{n,k}^{(2s)}$ (already refuting at degree $12$ in $\R^3$).
+(2)~For Vaaler's Conjecture~6, we establish a sharp convolution-order dichotomy: the conjecture holds unconditionally for $m \in \{1,2\}$ in every dimension $N \ge 1$, and fails for every integer $m \ge 3$ in every dimension $N \ge 3$ on explicit compact symmetric convex test cylinders, via the dimension-normalized peak invariant $\kappa_m(K) = (\mathbf{1}_K^{*m}(0))^{1/\dim K}$ and a certified proof that $\mathbf{1}_{\widetilde{B}_2^2}^{*m}(0) > (\mathbf{1}_{[-1/2,1/2]}^{*m}(0))^2$ for all $m \ge 3$. At $m=3$, an exact rational evaluation yields $\mathbf{1}_{\widetilde{P}_{\mathrm{oct}}}^{*3}(0) = 229/392 > 9/16$ (ratio $458/441$), giving an explicit compact rational witness with margin $(499/500)^{12}(458/441) > 1$.
+(3)~We prove strict monotonicity of the Euclidean ball isotropic constants $m \mapsto L_{B_2^m}$ for all $m \ge 1$ and deduce an exact classification: an isotropic unit-volume product of Euclidean balls $\prod_{j=1}^r \lambda_j B_2^{n_j}$ satisfies Vaaler's section bound for all subspaces if and only if $n_1 = \dots = n_r$.
+(4)~We establish the codimension-$1$ versus codimension-$\ge 2$ phase transition: in $n=2$ the isotropic section conjecture holds unconditionally with unique square rigidity; in codimension $1$ it is equivalent to the sharp isotropic constant threshold $L_K \le 1/\sqrt{12}$; and for all $n \ge 2$ and $1 \le k \le n-1$, the bathtub-isotropic lower bound $\vol_k(K \cap H) \ge (L_{B_2^{n-k}}/L_K)^{n-k}$ of Milman and Pajor holds with equality if and only if $K$ is an orthogonal cylinder $(K \cap H) \times r B_2^{n-k}$.
+All rational and interval certificates are audited by a zero-float Python verifier, 55-digit \texttt{mpmath} checks, a \texttt{pytest} suite, and a pure-\texttt{Init} Lean~4.36.0 formalization of 38 core theorems.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $K \subset \R^n$ be an origin-symmetric convex body (compact, convex, nonempty interior, $K = -K$) of unit volume $\vol_n(K) = 1$. Its covariance (inertia) matrix is the symmetric positive definite matrix
+\begin{equation}\label{eq:cov}
+\Omega_K := \int_K x x^\top \, dx,
+\end{equation}
+and its isotropic constant $L_K > 0$ is the affine invariant defined by
+\begin{equation}\label{eq:LK}
+L_K := (\det \Omega_K)^{1/(2n)} \vol_n(K)^{-1/n}.
+\end{equation}
+A unit-volume origin-symmetric convex body $K$ is \emph{isotropic} if $\Omega_K = L_K^2 I_n$. Every origin-symmetric convex body admits a unique isotropic linear image up to orthogonal transformations~\cite{MilmanPajor1989,BGVV2014}.
+
+In his landmark 1979 paper~\cite{Vaaler1979}, Jeffrey D.~Vaaler resolved a conjecture of Anton Good by proving that for the unit-volume cube $Q_n = [-1/2, 1/2]^n$ and every $k$-dimensional linear subspace $H \subset \R^n$ ($1 \le k \le n$),
+\begin{equation}\label{eq:vaaler-cube}
+\vol_k(Q_n \cap H) \ge 1,
+\end{equation}
+and more generally proved the same bound for any Cartesian product $S_{n_1} \times \dots \times S_{n_r}$ of Euclidean balls each scaled to individual unit volume~\cite[Theorem~1, p.~544]{Vaaler1979}. Vaaler's proof rested on Marek Kanter's partial order of peakedness~\cite{Kanter1977}: an even nonnegative integrable function $f$ on $\R^N$ is \emph{more peaked} than $g$ if
+\begin{equation}\label{eq:peaked}
+\int_U f(x)\,dx \ge \int_U g(x)\,dx
+\end{equation}
+for every closed, convex, origin-symmetric subset $U \subset \R^N$.
+
+In Section~5 of~\cite{Vaaler1979} (pp.~550 to 552), Vaaler sought to extend~\eqref{eq:vaaler-cube} to arbitrary origin-symmetric unit-volume convex bodies $Q \subset \R^N$. Writing $\chi_Q = \mathbf{1}_Q$ for the indicator of $Q$, $\chi_Q^{(m)} = \chi_Q * \dots * \chi_Q$ for its $m$-fold convolution, $D_\lambda(f)(x) := \lambda^N f(\lambda x)$ for the mass-preserving dilation ($\lambda > 0$), and defining $\lambda_m > 0$ uniquely by
+\begin{equation}\label{eq:lambda-m}
+D_{\lambda_m}(\chi_Q^{(m)})(0) = \lambda_m^N \chi_Q^{(m)}(0) = 1,
+\end{equation}
+Vaaler formulated the following conjecture~\cite[Conjecture~6, p.~551]{Vaaler1979}.
+
+\medskip
+\noindent\textbf{Vaaler's Conjecture~6 (1979).} \emph{For every origin-symmetric unit-volume convex body $Q \subset \R^N$ and every positive integer $m$, $\chi_Q$ is more peaked than $D_{\lambda_m}(\chi_Q^{(m)})$.}
+\medskip
+
+Using the local Central Limit Theorem as $m \to \infty$, Vaaler deduced that Conjecture~6 implies that $\chi_Q$ is more peaked than the volume-normalized covariance Gaussian
+\begin{equation}\label{eq:vaaler-52}
+g_{\Omega_Q}(x) := \exp\bigl(-\pi (\det \Omega_Q)^{1/N} x^\top \Omega_Q^{-1} x\bigr)
+\end{equation}
+(see~\cite[eq.~(5.2), p.~552]{Vaaler1979}), and proved~\cite[Theorem~7, eq.~(5.3), p.~552]{Vaaler1979} that this implies the affine-invariant lower bound
+\begin{equation}\label{eq:vaaler-53}
+(\det \Omega_Q)^{-k/(2N)} \bigl|\det(A^\top \Omega_Q^{-1} A)\bigr|^{-1/2} \le \int_{\R^k} \chi_Q(Ax)\,dx
+\end{equation}
+for every real $N \times k$ matrix $A$ of full column rank $k$. As Vaaler noted immediately after Theorem~7 (p.~552), when $Q$ is isotropic ($\Omega_Q = L_Q^2 I_N$) and $A$ has orthonormal columns spanning a $k$-dimensional subspace $H \subset \R^N$, the left-hand side of~\eqref{eq:vaaler-53} reduces to $1$, yielding the isotropic section inequality. This specialization has been widely cited in asymptotic convex geometry and appears verbatim as an open problem in the 2023 survey of Nayar and Tkocz~\cite[Conjecture~20]{NayarTkocz2023}:
+
+\medskip
+\noindent\textbf{Vaaler's Isotropic Section Conjecture (1979 / Nayar and Tkocz 2023, Conj.~20).} \emph{Let $K$ be an origin-symmetric isotropic convex body in $\R^n$. Then for every nonzero linear subspace $H \subset \R^n$ of dimension $1 \le k \le n$, one has $\vol_k(K \cap H) \ge 1$.}
+\medskip
+
+As remarked in~\cite{NayarTkocz2023}, this conjecture was confirmed for the cube $Q_n$ by Vaaler~\cite{Vaaler1979}, for unit-volume $\ell_p^n$-balls $B_p^n$ with $2 < p < \infty$ and all $1 \le k \le n$ by Meyer and Pajor~\cite{MeyerPajor1988}, and for $B_p^n$ with $1 \le p < 2$ and hyperplanes $k = n-1$ by Schmuckenschl\"ager~\cite{Schmuckenschlager1998}. Moreover, the hyperplane case $k = n-1$ would imply Bourgain's slicing conjecture (recently resolved affirmatively up to a universal constant by Klartag and Lehec~\cite{KlartagLehec2024}, while the sharp upper bound $L_K \le 1/\sqrt{12}$ for symmetric bodies in $n \ge 3$ remains open).
+
+In this paper, we settle Vaaler's Conjecture~6, Theorem~7, and the isotropic section conjecture across all dimensions $n$ and subspace dimensions $k$, and uncover the exact structural mechanisms separating the regimes where Vaaler's bounds hold from those where they fail.
+
+\subsection{Statement of Main Results}
+
+\begin{theorem}[All-dimension refutation of Vaaler's isotropic section conjecture and affine-invariant inequality~(5.3)]\label{thm:main1}
+Let $n \ge 2$ and $1 \le k \le n-1$, and put $m := n - k$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact product-section identity.} If $K_1 \subset \R^k$ and $K_2 \subset \R^m$ are origin-symmetric isotropic convex bodies of unit volume, then the unique jointly isotropic unit-volume diagonal rescaling $K = \lambda_1 K_1 \times \lambda_2 K_2 \subset \R^n$ has $\lambda_1 = (L_{K_2}/L_{K_1})^{m/n}$, $\lambda_2 = (L_{K_1}/L_{K_2})^{k/n}$, isotropic constant $L_K = L_{K_1}^{k/n} L_{K_2}^{m/n}$, and coordinate section volume
+\begin{equation}\label{eq:prod-law}
+\vol_k\bigl(K \cap (\R^k \times \{0\})\bigr) = \left(\frac{L_{K_2}}{L_{K_1}}\right)^{\frac{k(n-k)}{n}}.
+\end{equation}
+\item[(b)] \textbf{Cylinder refutation and exponential collapse for all $n \ge 3$ and $1 \le k \le n-2$.} For every $n \ge 3$ and every $1 \le k \le n-2$ (codimension $m \ge 2$), the isotropic unconditional cylinder $K_{n,k} = [-a,a]^k \times r B_2^m$ violates Vaaler's isotropic section conjecture:
+\begin{equation}\label{eq:cyl-val}
+\vol_k\bigl(K_{n,k} \cap (\R^k \times \{0\})\bigr) = \left(\sqrt{12}\, L_{B_2^m}\right)^{\frac{k m}{n}} < 1.
+\end{equation}
+Consequently, Vaaler's affine-invariant inequality~\eqref{eq:vaaler-53} fails for every linear image $T K_{n,k}$ ($T \in \GL_n(\R)$). At $n = 3, k = 1$, $\vol_1(K_{3,1} \cap \R e_1) = (3/\pi)^{1/3} = 0.9847450218\dots < 1$. Along the balanced slice $k = \lfloor n/2 \rfloor$, the section volume decays exponentially:
+\begin{equation}\label{eq:exp-collapse}
+\vol_{\lfloor n/2 \rfloor}\bigl(K_{n,\lfloor n/2 \rfloor} \cap (\R^{\lfloor n/2 \rfloor} \times \{0\})\bigr) \le \frac{3}{2}\, n^{1/4} \left(\frac{6}{\pi e}\right)^{n/8}
+\end{equation}
+for all $n \ge 3$, where $(6/(\pi e))^{1/8} = 0.9568378840\dots < 1$.
+\item[(c)] \textbf{Explicit polytopal and smooth real-analytic non-product counterexamples.}
+\begin{itemize}
+\item[(i)] \emph{Unconditional polytopes (all $n \ge 3, 1 \le k \le n-2$).} The integer-vertex octagon $P_{\mathrm{oct}} = \{(x,y) \in \R^2 : |x| \le 2,\, |y| \le 2,\, |x|+|y| \le 3\}$ has $\vol_2(P_{\mathrm{oct}}) = 14$, $\int_{P_{\mathrm{oct}}} x^2\,dx\,dy = 47/3$, and $L_{P_{\mathrm{oct}}}^2 = 47/588 < 49/588 = 1/12$. The integer-vertex polytope $K_0 = [-1,1]^{n-2} \times P_{\mathrm{oct}} \subset \R^n$ refutes Vaaler's affine-invariant inequality~\eqref{eq:vaaler-53}, and its unique isotropic unit-volume diagonal rescaling $K = [-a,a]^{n-2} \times r P_{\mathrm{oct}}$ is an algebraic-vertex unconditional polytope satisfying
+\begin{equation}\label{eq:poct-alln}
+\Bigl(\vol_k\bigl(K \cap (\R^k \times \{0\})\bigr)\Bigr)^n = \left(\frac{47}{49}\right)^k < 1 \qquad (1 \le k \le n-2).
+\end{equation}
+At $n=3, k=1$, $\vol_1(K \cap \R e_1) = (47/49)^{1/3} = 0.9862051345\dots < 1$. Likewise, using the cross-polytope $B_1^4$, the isotropic polytope $[-a,a] \times r B_1^4 \subset \R^5$ satisfies $(\vol_1)^5 = 24/25 < 1$.
+\item[(ii)] \emph{Smooth strictly convex non-product bodies (all $n \ge 3, 1 \le k \le n-2$).} For every even integer $2s \ge 2$, the body $K_{n,k}^{(2s)} = \{(x', x'') \in \R^k \times \R^m : \sum_{j=1}^k (x_j/a)^{2s} + (\|x''\|_2/r)^{2s} \le 1\}$ (with $a,r$ chosen for unit volume and isotropy) is strictly convex, unconditional, non-product, with real-analytic boundary, and satisfies $\lim_{s\to\infty} \vol_k(K_{n,k}^{(2s)} \cap (\R^k \times \{0\})) = (\sqrt{12}\, L_{B_2^m})^{km/n} < 1$. In $\R^3$ ($k=1$), the closed-form Gamma threshold crosses below $1$ at $s = 6$ (degree~$12$), where $(\vol_1)^3 = 0.9907855450\dots < 1$ and $\vol_1 = 0.9969190324\dots < 1$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp convolution-order dichotomy for Vaaler's Conjecture~6]\label{thm:main2}
+Let $N \ge 1$ and $m \ge 1$ be integers.
+\begin{enumerate}
+\item[(a)] \textbf{Affirmative regime ($m \in \{1, 2\}$, all $N \ge 1$).} For every origin-symmetric unit-volume convex body $Q \subset \R^N$ and $m \in \{1, 2\}$, one has $\lambda_m = 1$ and $\chi_Q$ is unconditionally more peaked than $D_{\lambda_m}(\chi_Q^{(m)})$.
+\item[(b)] \textbf{Finite-test-set product obstruction ($m \ge 3$).} For any origin-symmetric unit-volume convex body $K \subset \R^d$, define the $\SL_d(\R)$-invariant dimension-normalized $m$-fold peak
+\begin{equation}\label{eq:kappa-m}
+\kappa_m(K) := \bigl(\chi_K^{(m)}(0)\bigr)^{1/d}.
+\end{equation}
+If $Q = Q_1 \times Q_2 \subset \R^k \times \R^{N-k}$ ($1 \le k \le N-1$) satisfies $\kappa_m(Q_2) > \kappa_m(Q_1)$, then for every $\delta \in (0,1)$, the compact origin-symmetric convex cylinder
+\begin{equation}\label{eq:compact-U}
+U_\delta := \bigl(\max(1, m/\lambda_m)\, Q_1\bigr) \times \left(\frac{\delta}{\lambda_m}\, Q_2\right)
+\end{equation}
+satisfies
+\begin{equation}\label{eq:conj6-ratio}
+\frac{\int_{U_\delta} D_{\lambda_m}(\chi_Q^{(m)})(x)\,dx}{\vol_N(Q \cap U_\delta)} \;\ge\; (1-\delta)^{(m-1)(N-k)} \left(\frac{\kappa_m(Q_2)}{\kappa_m(Q_1)}\right)^{\frac{k(N-k)}{N}}.
+\end{equation}
+In particular, Vaaler's Conjecture~6 fails on $U_\delta$ whenever the right-hand side of~\eqref{eq:conj6-ratio} strictly exceeds~$1$. Moreover, as $m \to \infty$, $\kappa_m(K) = (2\pi m)^{-1/2} L_K^{-1}(1 + o(1))$, and Vaaler's Gaussian peakedness claim~\eqref{eq:vaaler-52} fails whenever $L_{Q_2} < L_{Q_1}$.
+\item[(c)] \textbf{Universal refutation for every $m \ge 3$ and every $N \ge 3$.} Let $I_1 = [-1/2, 1/2]$ and $\widetilde{B}_2^2 = \pi^{-1/2} B_2^2$. For every integer $m \ge 3$,
+\begin{equation}\label{eq:disk-beats-interval}
+\chi_{\widetilde{B}_2^2}^{(m)}(0) > \bigl(\chi_{I_1}^{(m)}(0)\bigr)^2, \qquad \text{equivalently}\quad \kappa_m(\widetilde{B}_2^2) > \kappa_m(I_1).
+\end{equation}
+Consequently, for every $N \ge 3$ and every $m \ge 3$, the unit-volume cylinder $Q_N = I_1^{N-2} \times \widetilde{B}_2^2 \subset \R^N$ refutes Vaaler's Conjecture~6 on the explicit compact convex cylinder $U_\delta$ in~\eqref{eq:compact-U} with $\delta = 1/(400 m)$ for all $3 \le m \le 24$ and $\delta = 1/(3000 m^2)$ for all $m \ge 25$.
+\item[(d)] \textbf{Exact rational polytopal witness at $m = 3$ (all $N \ge 3$).} For the unit-area rescaled octagon $\widetilde{P}_{\mathrm{oct}} = 14^{-1/2} P_{\mathrm{oct}}$, the $4$-dimensional self-convolution volume of $P_{\mathrm{oct}}$ is exactly $229/2$, giving
+\begin{equation}\label{eq:poct-chi3}
+\chi_{\widetilde{P}_{\mathrm{oct}}}^{(3)}(0) = \frac{229}{392} \;>\; \frac{9}{16} = \bigl(\chi_{I_1}^{(3)}(0)\bigr)^2, \qquad \frac{\chi_{\widetilde{P}_{\mathrm{oct}}}^{(3)}(0)}{(\chi_{I_1}^{(3)}(0))^2} = \frac{458}{441}.
+\end{equation}
+Hence $Q_N^{\mathrm{oct}} = I_1^{N-2} \times \widetilde{P}_{\mathrm{oct}}$ refutes Vaaler's Conjecture~6 at $m = 3$ in every dimension $N \ge 3$ on the explicit compact rational cylinder $U_{1/500}$, with ratio bounded below by $((499/500)^{12} \cdot 458/441)^{1/3} = (1.01389593999\dots)^{1/3} > 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete classification of isotropic products of Euclidean balls]\label{thm:main3}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Strict monotonicity of ball isotropic constants.} The sequence $m \mapsto L_{B_2^m}$ is strictly decreasing for all $m \ge 1$, decreasing from $L_{B_2^1} = 1/\sqrt{12} = 0.288675\dots$ to $\lim_{m\to\infty} L_{B_2^m} = 1/\sqrt{2\pi e} = 0.241970\dots$ (exact values in Table~\ref{tab:ball-L}).
+\item[(b)] \textbf{Exact classification.} Let $K = \prod_{j=1}^r \lambda_j B_2^{n_j} \subset \R^n$ ($n = \sum_{j=1}^r n_j$, $n_j \ge 1$) be an isotropic unit-volume Cartesian product of Euclidean balls. The following four statements are equivalent:
+\begin{enumerate}
+\item[(i)] $\vol_k(K \cap H) \ge 1$ for every nonzero linear subspace $H \subset \R^n$;
+\item[(ii)] Vaaler's affine-invariant inequality~\eqref{eq:vaaler-53} holds for $K$ and every full-rank real $n \times k$ matrix $A$ ($1 \le k \le n$);
+\item[(iii)] the isotropic position of $K$ coincides with Vaaler's volume-balanced position, meaning $\vol_{n_j}(\lambda_j B_2^{n_j}) = 1$ for every $1 \le j \le r$;
+\item[(iv)] $n_1 = n_2 = \dots = n_r$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Codimension phase transition, sharp bathtub-isotropic repair, and exact equality rigidity]\label{thm:main4}
+Let $n \ge 2$, $1 \le k \le n-1$, and $m = n - k$.
+\begin{enumerate}
+\item[(a)] \textbf{Sharp lower bound and exact equality rigidity.} For every origin-symmetric isotropic convex body $K \subset \R^n$ and every $k$-dimensional linear subspace $H \subset \R^n$,
+\begin{equation}\label{eq:bathtub-repair}
+\vol_k(K \cap H) \;\ge\; \left(\frac{L_{B_2^m}}{L_K}\right)^m \;=\; \frac{1}{\omega_m \bigl((m+2) L_K^2\bigr)^{m/2}},
+\end{equation}
+where $\omega_m = \vol_m(B_2^m) = \pi^{m/2}/\Gamma(m/2+1)$. Equality holds in~\eqref{eq:bathtub-repair} if and only if $K$ is an orthogonal cylinder $K = (K \cap H) \times r B_2^m$ with Euclidean ball cross-section $r B_2^m \subset H^\perp$ of radius $r = \sqrt{m+2}\, L_K$.
+\item[(b)] \textbf{Codimension-$1$ picture and unconditional $n = 2$ affirmation.}
+\begin{itemize}
+\item[(i)] In dimension $n = 2$ ($k = 1$), Vaaler's isotropic section conjecture holds unconditionally: $\vol_1(K \cap H) \ge 1$ for every origin-symmetric isotropic convex body $K \subset \R^2$ and every $1$-dimensional subspace $H \subset \R^2$, with equality if and only if $K$ is a rotated unit square and $H$ is parallel to a side of $K$.
+\item[(ii)] In every dimension $n \ge 3$ and codimension $1$ ($k = n-1$), $\vol_{n-1}(K \cap H) \ge 1$ holds for every hyperplane $H$ whenever $L_K \le 1/\sqrt{12}$ (in particular for all $\ell_p^n$ balls $1 \le p \le \infty$). Conversely, if there exists an origin-symmetric convex body $K_1 \subset \R^{n-1}$ with $L_{K_1} > 1/\sqrt{12}$, then the jointly isotropic product $K = \lambda_1 K_1 \times [-\lambda_2/2, \lambda_2/2] \subset \R^n$ violates $\vol_{n-1}(K \cap (\R^{n-1}\times \{0\})) \ge 1$.
+\end{itemize}
+\item[(c)] \textbf{Extremality of the cube-ball cylinder.} Over all jointly isotropic unit-volume products $K = \lambda_1 K_1 \times \lambda_2 K_2 \subset \R^k \times \R^m$ with $K_1 \subset \R^k$ satisfying $L_{K_1} \le 1/\sqrt{12}$ and arbitrary symmetric $K_2 \subset \R^m$, the section volume $\vol_k(K \cap (\R^k \times \{0\}))$ is minimized precisely when $L_{K_1} = 1/\sqrt{12}$ and $K_2$ is an ellipsoid, attaining the value $(\sqrt{12}\, L_{B_2^m})^{km/n}$ of the cylinder $K_{n,k}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Relation to prior literature]
+The inequality~\eqref{eq:bathtub-repair} itself is a classical consequence of the bathtub rearrangement principle applied to the even log-concave marginal density $f_{H^\perp}$ (see Milman and Pajor~\cite{MilmanPajor1989} and Brazitikos, Giannopoulos, Valettas, and Vritsiou~\cite[Proposition~3.1.5 and Section~3.5]{BGVV2014}). Our contribution in Theorem~\ref{thm:main4}(a) is the complete characterization of equality rigidity (showing that Brunn-Minkowski equality produces a potentially sheared cylinder and that off-diagonal isotropy $\int_K x_H y^\top = 0$ eliminates the shear identically), together with the structural synthesis linking~\eqref{eq:bathtub-repair} to the refutation of Vaaler's conjectures in Theorems~\ref{thm:main1} to \ref{thm:main3}. We also note that in dimension $N = 2$, Vaaler's Conjecture~6 for $m \ge 3$ and Gaussian peakedness~\eqref{eq:vaaler-52} cannot be refuted by heterogeneous product bodies (since the only nontrivial product in $\R^2$ is a rectangle, where Kanter's theorem confirms~\eqref{eq:vaaler-52}); whether Conjecture~6 holds for all symmetric planar convex bodies when $m \ge 3$ remains an interesting open question.
+\end{remark}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main1}: Product Law, Cylinders, Polytopes, and Smooth Bodies}{Proof of Theorem 1.1: Product Law, Cylinders, Polytopes, and Smooth Bodies}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main1}(a)]
+Since $K_1 \subset \R^k$ and $K_2 \subset \R^m$ ($m = n-k$) are origin-symmetric, isotropic, and of unit volume, their covariance matrices are $\Omega_{K_1} = L_{K_1}^2 I_k$ and $\Omega_{K_2} = L_{K_2}^2 I_m$. For any positive scalars $\lambda_1, \lambda_2 > 0$, the product $K = \lambda_1 K_1 \times \lambda_2 K_2$ is origin-symmetric and convex with volume $\vol_n(K) = \lambda_1^k \lambda_2^m$ and block-diagonal covariance
+\[
+\Omega_K = \vol_n(K) \diag\bigl(\lambda_1^2 L_{K_1}^2 I_k,\, \lambda_2^2 L_{K_2}^2 I_m\bigr).
+\]
+Imposing $\vol_n(K) = 1$ and isotropy ($\lambda_1 L_{K_1} = \lambda_2 L_{K_2} =: L_K$) gives the two equations
+\[
+\lambda_1^k \lambda_2^m = 1, \qquad \frac{\lambda_1}{\lambda_2} = \frac{L_{K_2}}{L_{K_1}}.
+\]
+Raising the second equation to the power $m$ and multiplying by the first yields $\lambda_1^n = (L_{K_2}/L_{K_1})^m$, so $\lambda_1 = (L_{K_2}/L_{K_1})^{m/n}$ and symmetrically $\lambda_2 = (L_{K_1}/L_{K_2})^{k/n}$. Hence
+\[
+L_K = \lambda_1 L_{K_1} = L_{K_1}^{k/n} L_{K_2}^{m/n},
+\]
+and the $k$-dimensional coordinate section $K \cap (\R^k \times \{0\}) = \lambda_1 K_1 \times \{0\}$ has volume
+\[
+\vol_k\bigl(K \cap (\R^k \times \{0\})\bigr) = \lambda_1^k \vol_k(K_1) = \left(\frac{L_{K_2}}{L_{K_1}}\right)^{\frac{k m}{n}}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main1}(b)]
+Take $K_1 = Q_k = [-1/2, 1/2]^k$ and $K_2 = \widetilde{B}_2^m = \omega_m^{-1/m} B_2^m$. Then $L_{K_1} = 1/\sqrt{12}$, while for the unit-volume Euclidean ball $\widetilde{B}_2^m$ of radius $R_m = \omega_m^{-1/m}$,
+\begin{equation}\label{eq:L-ball}
+L_{B_2^m}^2 = \frac{1}{m} \int_{\widetilde{B}_2^m} |y|^2 \, dy = \frac{R_m^2}{m+2} = \frac{\omega_m^{-2/m}}{m+2} = \frac{\Gamma(m/2+1)^{2/m}}{\pi (m+2)}.
+\end{equation}
+By Theorem~\ref{thm:main3}(a) (proved self-containedly in Section~\ref{sec:ball-mono} below, without relying on Theorem~\ref{thm:main1}), $L_{B_2^m} < L_{B_2^1} = 1/\sqrt{12}$ for every integer $m \ge 2$. Substituting into~\eqref{eq:prod-law} gives
+\[
+\vol_k\bigl(K_{n,k} \cap (\R^k \times \{0\})\bigr) = \left(\sqrt{12}\, L_{B_2^m}\right)^{\frac{k m}{n}} < 1
+\]
+for every $n \ge 3$ and every $1 \le k \le n-2$. Since Vaaler's inequality~\eqref{eq:vaaler-53} is invariant under $Q \mapsto T Q$ and $A \mapsto T A$ for all $T \in \GL_n(\R)$ (for $T$ of unit determinant; and scaling $Q \mapsto c Q$ rescales both sides identically by $c^k$), its failure for isotropic $K_{n,k}$ implies failure for every linear image $T K_{n,k}$.
+
+At $n=3, k=1$ ($m=2$), $\omega_2 = \pi$ gives $L_{B_2^2}^2 = 1/(4\pi)$, so
+\[
+\vol_1(K_{3,1} \cap \R e_1) = \left(\frac{12}{4\pi}\right)^{1/3} = \left(\frac{3}{\pi}\right)^{1/3} = 0.9847450218\dots < 1.
+\]
+For the exponential decay bound~\eqref{eq:exp-collapse}, Stirling's bound $\Gamma(x+1) \le \sqrt{2\pi x}\,(x/e)^x e^{1/(12x)}$ ($x = m/2 \ge 1$) yields
+\[
+12 L_{B_2^m}^2 = \frac{12\,\Gamma(m/2+1)^{2/m}}{\pi (m+2)} \le \frac{12}{\pi (m+2)} (\pi m)^{1/m} \frac{m}{2 e} e^{1/(3m^2)} \le \frac{6}{\pi e} (\pi m)^{1/m} e^{1/(3m^2)}.
+\]
+Raising to the power $km/(2n)$ with $k = \lfloor n/2 \rfloor$ and $m = \lceil n/2 \rceil$ (for $n \ge 3$, we have $m \ge 2$, $k/(2n) \le 1/4$, $m \le 2n/3$, $k/(6mn) \le 1/(12m) \le 1/24$, and $km/(2n) = n/8 - \mathbf{1}_{n \text{ odd}}/(8n) \ge n/8 - 1/24$) gives
+\[
+\vol_k\bigl(K_{n,k} \cap (\R^k \times \{0\})\bigr) \le \left(\frac{2\pi}{3}\right)^{1/4} e^{1/24} \left(\frac{6}{\pi e}\right)^{-1/24} n^{1/4} \left(\frac{6}{\pi e}\right)^{n/8} < \frac{3}{2}\, n^{1/4} \left(\frac{6}{\pi e}\right)^{n/8},
+\]
+since $(2\pi/3)^{1/4} e^{1/24} (6/(\pi e))^{-1/24} = 1.27276278\dots < 3/2$ (verified in FLINT-Arb in \nolinkurl{verify_zero_float.py}), while $(6/(\pi e))^{1/8} = 0.9568378840\dots < 1$ because $6 < \pi e$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main1}(c)]
+\emph{Part (i): Polytopes.} Consider the integer-vertex octagon
+\[
+P_{\mathrm{oct}} := \bigl\{(x,y) \in \R^2 : |x| \le 2,\, |y| \le 2,\, |x| + |y| \le 3\bigr\},
+\]
+obtained from $[-2,2]^2$ by removing four congruent right isosceles corner triangles of leg~$1$. Thus
+\[
+\vol_2(P_{\mathrm{oct}}) = 16 - 4 \cdot \frac{1}{2} = 14.
+\]
+By $D_4$ symmetry, $\Omega_{P_{\mathrm{oct}}}$ is a scalar multiple of $I_2$. On the corner triangle $T = \{1 \le x \le 2,\, 3-x \le y \le 2\}$, the vertical slice height at $x$ is $2 - (3-x) = x - 1$, so
+\[
+\iint_T x^2\,dx\,dy = \int_1^2 x^2(x-1)\,dx = \left[\frac{x^4}{4} - \frac{x^3}{3}\right]_1^2 = \left(4 - \frac{8}{3}\right) - \left(\frac{1}{4} - \frac{1}{3}\right) = \frac{17}{12}.
+\]
+Since $\iint_{[-2,2]^2} x^2\,dx\,dy = 4 \cdot \frac{2 \cdot 2^3}{3} = \frac{64}{3}$, subtracting the four symmetry-equivalent corners gives
+\[
+\iint_{P_{\mathrm{oct}}} x^2\,dx\,dy = \frac{64}{3} - 4 \cdot \frac{17}{12} = \frac{47}{3}, \qquad L_{P_{\mathrm{oct}}}^2 = \frac{47/3}{14^2} = \frac{47}{588} < \frac{49}{588} = \frac{1}{12}.
+\]
+Now fix any $n \ge 3$ and $1 \le k \le n-2$, and consider $K = [-a,a]^{n-2} \times r P_{\mathrm{oct}} \subset \R^n$. Unit volume requires $(2a)^{n-2} \cdot 14 r^2 = 1$. Isotropy equates the coordinate variances:
+\[
+\frac{a^2}{3} = \frac{r^2}{14} \cdot \frac{47}{3} \implies 14 r^2 = \frac{196}{47} a^2 = \frac{49}{47}(2a)^2.
+\]
+Substituting into $(2a)^{n-2} \cdot 14 r^2 = 1$ yields $(2a)^n = 47/49$, and therefore for every $1 \le k \le n-2$,
+\[
+\Bigl(\vol_k\bigl(K \cap (\R^k \times \{0\})\bigr)\Bigr)^n = \bigl((2a)^k\bigr)^n = \left(\frac{47}{49}\right)^k < 1.
+\]
+For $K_0 = [-1,1]^{n-2} \times P_{\mathrm{oct}}$ (all vertices in $\Z^n$), $K$ is a diagonal linear image of $K_0$, so Vaaler's affine-invariant inequality~\eqref{eq:vaaler-53} fails directly on $K_0$.
+
+For the cross-polytope $B_1^4 = \{x \in \R^4 : \sum_{j=1}^4 |x_j| \le 1\}$, $\vol_4(B_1^4) = 2^4/4! = 2/3$ and $\vol_4(B_1^4)^{-1}\int_{B_1^4} x_1^2\,dx = 2/(5 \cdot 6) = 1/15$, whence $L_{B_1^4}^4 = (1/15)^2 (3/2) = 1/150 < 1/144 = L_{Q_1}^4$. By~\eqref{eq:prod-law} with $n=5, k=1, m=4$, the isotropic product $[-a,a] \times r B_1^4 \subset \R^5$ satisfies $(\vol_1)^5 = (L_{B_1^4}/L_{Q_1})^4 = 144/150 = 24/25 < 1$.
+
+\medskip
+\noindent\emph{Part (ii): Smooth real-analytic strictly convex non-product bodies.} Fix $n \ge 3$, $1 \le k \le n-2$, $m = n-k \ge 2$, and an integer $s \ge 1$. Consider
+\[
+K_{n,k}^{(2s)} := \left\{(x', x'') \in \R^k \times \R^m : \sum_{j=1}^k \left(\frac{x_j}{a}\right)^{2s} + \left(\frac{\|x''\|_2}{r}\right)^{2s} \le 1\right\},
+\]
+where the boundary is the zero locus of a homogeneous even-degree polynomial minus $1$ (hence real-analytic and smooth; since $t \mapsto t^{2s}$ is strictly convex and $x'' \mapsto \|x''\|_2^{2s}$ is strictly convex, $K_{n,k}^{(2s)}$ is strictly convex, unconditional, and not a Cartesian product). Writing $u_j = x_j/a$ and $\rho = \|x''\|_2/r$, the radial-shell integral formula gives
+\[
+\vol_n\bigl(K_{n,k}^{(2s)}\bigr) = (2a)^k \omega_m r^m \, \frac{\Gamma(1+1/(2s))^k \Gamma(1+m/(2s))}{\Gamma(1+(k+m)/(2s))}.
+\]
+Similarly, the exact coordinate second moments are
+\begin{align*}
+\frac{1}{\vol_n}\int x_1^2 &= a^2 \frac{\Gamma(3/(2s)) \Gamma(1+(k+m)/(2s))}{\Gamma(1/(2s)) \Gamma(1+(k+m+2)/(2s))}, \\
+\frac{1}{\vol_n}\int x_{k+1}^2 &= \frac{r^2}{m+2} \frac{\Gamma(1+(m+2)/(2s)) \Gamma(1+(k+m)/(2s))}{\Gamma(1+m/(2s)) \Gamma(1+(k+m+2)/(2s))},
+\end{align*}
+and the $k$-dimensional section $K_{n,k}^{(2s)} \cap (\R^k \times \{0\}) = a B_{2s}^k$ has volume $(2a)^k \frac{\Gamma(1+1/(2s))^k}{\Gamma(1+k/(2s))}$. As $s \to \infty$, $\Gamma(1 + \alpha/(2s)) \to 1$ and $\Gamma(3/(2s))/\Gamma(1/(2s)) \to 1/3$, so the isotropic ratio $r/a$, unit-volume scaling $a$, and section volume $\vol_k(a B_{2s}^k)$ converge to those of the cylinder $K_{n,k}$, whose section volume is strictly less than $1$.
+
+For $n=3, k=1, m=2$, setting $I_0(s) = \int_0^1 (1 - u^{2s})^{1/s}\,du = \frac{1}{2s} B(\frac{1}{2s}, 1 + \frac{1}{s})$ yields
+\[
+\frac{r^2}{a^2} = 4\, \frac{B(\frac{3}{2s}, 1 + \frac{1}{s})}{B(\frac{1}{2s}, 1 + \frac{2}{s})}, \qquad
+\bigl(\vol_1(K_{3,1}^{(2s)} \cap \R e_1)\bigr)^3 = (2a)^3 = \frac{4}{\pi (r^2/a^2) I_0(s)}.
+\]
+Evaluating via 60-digit FLINT-Arb intervals in \texttt{verify\_zero\_float.py} gives $(2a)^3 > 1$ for $1 \le s \le 5$ and $(2a)^3 = 0.9907855450\dots < 1$ at $s = 6$ (degree $12$), yielding $\vol_1(K_{3,1}^{(12)} \cap \R e_1) = 0.9969190324\dots < 1$.
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main2}: Exact Convolution-Order Dichotomy for Vaaler's Conjecture~6}{Proof of Theorem 1.2: Exact Convolution-Order Dichotomy for Vaaler's Conjecture 6}}
+
+\subsection{\texorpdfstring{Affirmative regime $m \in \{1, 2\}$ and general product obstruction}{Affirmative regime m in {1, 2} and general product obstruction}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main2}(a)]
+For $m = 1$, $\chi_Q^{(1)} = \chi_Q$ and $\lambda_1 = 1$, so the claim is trivial. For $m = 2$, symmetry $Q = -Q$ gives
+\[
+\chi_Q^{(2)}(0) = \int_{\R^N} \mathbf{1}_Q(y) \mathbf{1}_Q(-y)\,dy = \vol_N(Q) = 1,
+\]
+whence $\lambda_2 = 1$ and $D_{\lambda_2}(\chi_Q^{(2)}) = \chi_Q * \chi_Q$. Let $U \subset \R^N$ be any closed, convex, origin-symmetric set. By Fubini's theorem,
+\[
+\int_U (\chi_Q * \chi_Q)(x)\,dx = \int_Q \vol_N\bigl(Q \cap (U - y)\bigr)\,dy.
+\]
+For every fixed $y \in \R^N$, Anderson's theorem~\cite{Anderson1955} (or the Brunn-Minkowski inequality applied to the origin-symmetric convex sets $Q$ and $U$) gives $\vol_N(Q \cap (U - y)) \le \vol_N(Q \cap U)$. Integrating over $y \in Q$ (of volume $1$) yields
+\[
+\int_U (\chi_Q * \chi_Q)(x)\,dx \le \vol_N(Q \cap U) = \int_U \chi_Q(x)\,dx. \qedhere
+\]
+\end{proof}
+
+To produce explicit, non-asymptotic compact test sets $U_\delta$ for $m \ge 3$, we establish the following completely elementary convexity lower bound for $m$-fold self-convolutions.
+
+\begin{lemma}[Convexity lower bound for $m$-fold self-convolutions]\label{lem:conv-lb}
+Let $K \subset \R^d$ be an origin-symmetric convex body of unit volume, let $m \ge 2$ be an integer, and let $\delta \in [0, 1)$. Then for every $y \in \delta K$,
+\begin{equation}\label{eq:conv-lb}
+\chi_K^{(m)}(y) \ge (1 - \delta)^{(m-1)d}\, \chi_K^{(m)}(0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\delta = 0$, $y = 0$ and~\eqref{eq:conv-lb} holds with equality. Assume $\delta \in (0, 1)$ and $y \in \delta K$. By definition of $m$-fold convolution,
+\[
+\chi_K^{(m)}(y) = \int_{(\R^d)^{m-1}} \left(\prod_{j=1}^{m-1} \mathbf{1}_K(u_j)\right) \mathbf{1}_K\!\left(y - \sum_{j=1}^{m-1} u_j\right) du_1 \cdots du_{m-1}.
+\]
+Restrict the domain of integration to tuples $(u_1, \dots, u_{m-1}) \in ((1-\delta)K)^{m-1}$ satisfying $\sum_{j=1}^{m-1} u_j \in (1-\delta)K$. Since $0 \in K$ and $K$ is convex, $(1-\delta)K \subseteq K$, so $\mathbf{1}_K(u_j) = 1$ for every $j$. Moreover, since $K = -K$, we have $-\sum_{j=1}^{m-1} u_j \in (1-\delta)K$, and therefore by convexity of $K$,
+\[
+y - \sum_{j=1}^{m-1} u_j = \delta \cdot \left(\frac{y}{\delta}\right) + (1-\delta) \cdot \left(\frac{-\sum_{j=1}^{m-1} u_j}{1-\delta}\right) \in K.
+\]
+Hence the integrand equals $1$ throughout this subdomain. Changing variables $u_j = (1-\delta) v_j$ (with Jacobian $(1-\delta)^{(m-1)d}$) yields
+\[
+\chi_K^{(m)}(y) \ge \int_{(\R^d)^{m-1}} \left(\prod_{j=1}^{m-1} \mathbf{1}_{(1-\delta)K}(u_j)\right) \mathbf{1}_{(1-\delta)K}\!\left(\sum_{j=1}^{m-1} u_j\right) du_1 \cdots du_{m-1} = (1-\delta)^{(m-1)d}\, \chi_K^{(m)}(0). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main2}(b)]
+Let $Q = Q_1 \times Q_2 \subset \R^k \times \R^{N-k}$ with $\vol_k(Q_1) = \vol_{N-k}(Q_2) = 1$. Since $\mathbf{1}_Q \le 1$ and $\int \chi_Q^{(m-1)} = 1$, we have $\chi_Q^{(m)}(0) \le 1$, so $\lambda_m = (\chi_Q^{(m)}(0))^{-1/N} \ge 1$. Moreover, convolution factorizes across Cartesian products:
+\[
+\chi_Q^{(m)}(x_1, x_2) = \chi_{Q_1}^{(m)}(x_1)\, \chi_{Q_2}^{(m)}(x_2),
+\]
+so $\lambda_m^N = \bigl(\chi_{Q_1}^{(m)}(0)\, \chi_{Q_2}^{(m)}(0)\bigr)^{-1} = \kappa_m(Q_1)^{-k} \kappa_m(Q_2)^{-(N-k)}$.
+
+Fix $\delta \in (0, 1)$, set $R := \max(1, m/\lambda_m)$, and define the compact origin-symmetric convex cylinder $U_\delta = (R Q_1) \times (\frac{\delta}{\lambda_m} Q_2)$.
+First, since $R \ge 1$ and $\delta/\lambda_m < 1$, we have $Q_1 \subseteq R Q_1$ and $\frac{\delta}{\lambda_m} Q_2 \subset Q_2$, so
+\[
+\vol_N(Q \cap U_\delta) = \vol_k(Q_1)\, \vol_{N-k}\!\left(\frac{\delta}{\lambda_m} Q_2\right) = \left(\frac{\delta}{\lambda_m}\right)^{N-k}.
+\]
+Second, by convexity of $Q_1$, $\supp(\chi_{Q_1}^{(m)}) \subseteq Q_1 + \dots + Q_1 = m Q_1$, so $\supp(\lambda_m^k \chi_{Q_1}^{(m)}(\lambda_m \cdot)) \subseteq \frac{m}{\lambda_m} Q_1 \subseteq R Q_1$. Thus
+\[
+\int_{R Q_1} \lambda_m^k \chi_{Q_1}^{(m)}(\lambda_m x_1)\, dx_1 = \int_{\R^k} \chi_{Q_1}^{(m)}(y_1)\, dy_1 = 1.
+\]
+Third, for every $x_2 \in \frac{\delta}{\lambda_m} Q_2$, we have $\lambda_m x_2 \in \delta Q_2$, so Lemma~\ref{lem:conv-lb} yields $\chi_{Q_2}^{(m)}(\lambda_m x_2) \ge (1-\delta)^{(m-1)(N-k)} \chi_{Q_2}^{(m)}(0)$. Integrating over $U_\delta$ gives
+\[
+\int_{U_\delta} D_{\lambda_m}(\chi_Q^{(m)})(x)\,dx \ge 1 \cdot \lambda_m^{N-k} \left(\frac{\delta}{\lambda_m}\right)^{N-k} (1-\delta)^{(m-1)(N-k)} \chi_{Q_2}^{(m)}(0).
+\]
+Dividing by $\vol_N(Q \cap U_\delta) = (\delta/\lambda_m)^{N-k}$ produces
+\[
+\frac{\int_{U_\delta} D_{\lambda_m}(\chi_Q^{(m)})(x)\,dx}{\vol_N(Q \cap U_\delta)} \ge (1-\delta)^{(m-1)(N-k)} \lambda_m^{N-k} \chi_{Q_2}^{(m)}(0).
+\]
+Substituting
+\[
+\lambda_m^{N-k} \chi_{Q_2}^{(m)}(0) = \kappa_m(Q_1)^{-k(N-k)/N} \kappa_m(Q_2)^{-(N-k)^2/N + (N-k)} = \left(\frac{\kappa_m(Q_2)}{\kappa_m(Q_1)}\right)^{\frac{k(N-k)}{N}}
+\]
+proves~\eqref{eq:conj6-ratio}.
+
+Finally, as $m \to \infty$, the multidimensional local Central Limit Theorem gives $\chi_K^{(m)}(0) = (2\pi m)^{-d/2} (\det \Omega_K)^{-1/2}(1+o(1)) = (2\pi m)^{-d/2} L_K^{-d}(1+o(1))$, whence $\kappa_m(K) = (2\pi m)^{-1/2} L_K^{-1}(1+o(1))$. Taking $m \to \infty$ (or integrating $g_{\Omega_Q}$ directly over the compact box $U_\delta$) shows that Vaaler's Gaussian peakedness claim~\eqref{eq:vaaler-52} fails whenever $L_{Q_2} < L_{Q_1}$.
+\end{proof}
+
+\subsection{\texorpdfstring{Universal refutation for all $m \ge 3$ and all $N \ge 3$}{Universal refutation for all m >= 3 and all N >= 3}}
+
+We now prove~\eqref{eq:disk-beats-interval} for every integer $m \ge 3$, establishing Theorem~\ref{thm:main2}(c). Let $I_1 = [-1/2, 1/2]$ and $\widetilde{B}_2^2 = \pi^{-1/2} B_2^2$. Put $\chi_1(m) := \chi_{I_1}^{(m)}(0)$ and $\chi_2(m) := \chi_{\widetilde{B}_2^2}^{(m)}(0)$.
+
+\begin{lemma}[Fourier representations and exact Irwin-Hall formula]\label{lem:fourier-chi}
+For every integer $m \ge 2$,
+\begin{equation}\label{eq:chi1-fourier}
+\chi_1(m) = \frac{2}{\pi} \int_0^\infty \left(\frac{\sin u}{u}\right)^m du = \frac{1}{(m-1)!} \sum_{j=0}^{\lfloor m/2 \rfloor} (-1)^j \binom{m}{j} \left(\frac{m}{2} - j\right)^{m-1} \in \Q,
+\end{equation}
+and for every integer $m \ge 3$,
+\begin{equation}\label{eq:chi2-fourier}
+\chi_2(m) = \frac{1}{2} \int_0^\infty \left(\frac{2 J_1(u)}{u}\right)^m u \, du,
+\end{equation}
+where $J_1$ is the Bessel function of the first kind of order~$1$. In particular, for $m = 3$,
+\begin{equation}\label{eq:chi2-m3-exact}
+\chi_2(3) = 1 - \frac{3\sqrt{3}}{4\pi}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The characteristic function of the uniform distribution on $I_1 = [-1/2, 1/2]$ is $\widehat{\mathbf{1}_{I_1}}(\xi) = \frac{\sin(\xi/2)}{\xi/2}$. Since $\widehat{\mathbf{1}_{I_1}} \in L^m(\R)$ for all $m \ge 2$, Fourier inversion gives $\chi_1(m) = \frac{1}{2\pi}\int_{-\infty}^\infty (\frac{\sin(\xi/2)}{\xi/2})^m d\xi = \frac{2}{\pi}\int_0^\infty (\frac{\sin u}{u})^m du$. The exact rational evaluation in~\eqref{eq:chi1-fourier} is the classical Irwin-Hall / cardinal B-spline density at $0$.
+
+For the unit-area disk $\widetilde{B}_2^2$ of radius $R = \pi^{-1/2}$, the characteristic function is radially symmetric:
+\[
+\widehat{\mathbf{1}_{\widetilde{B}_2^2}}(\xi) = \frac{1}{\pi R^2} \int_{|x| \le R} e^{-i \langle \xi, x \rangle}\,dx = \frac{2 J_1(R |\xi|)}{R |\xi|}.
+\]
+Because $|J_1(u)| = O(u^{-1/2})$ as $u \to \infty$, we have $\bigl(\widehat{\mathbf{1}_{\widetilde{B}_2^2}}\bigr)^m \in L^1(\R^2)$ for every $m \ge 3$ (the integrand decays as $|\xi|^{-3m/2+1}$). Polar coordinates $\rho = |\xi|$ and the substitution $u = R \rho$ (so $\rho\,d\rho = u\,du/R^2 = \pi u\,du$) yield
+\[
+\chi_2(m) = \frac{1}{(2\pi)^2} \int_0^\infty \left(\frac{2 J_1(R \rho)}{R \rho}\right)^m 2\pi \rho \, d\rho = \frac{1}{2} \int_0^\infty \left(\frac{2 J_1(u)}{u}\right)^m u \, du.
+\]
+For $m = 3$, direct geometric integration on the unit disk $B_2^2$ gives the overlap area $\vol_2(B_2^2 \cap (B_2^2 - x)) = 2\arccos(r/2) - r\sqrt{1 - r^2/4}$ for $r = |x| \in [0, 1]$, whence
+\[
+\chi_2(3) = \frac{1}{\pi^2} \int_0^1 \left(2\arccos\frac{r}{2} - r\sqrt{1 - \frac{r^2}{4}}\right) 2\pi r \, dr = 1 - \frac{3\sqrt{3}}{4\pi}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Non-asymptotic elementary proof of $\chi_2(m) > \chi_1(m)^2$ for all $m \ge 25$]\label{lem:all-m-tail}
+For every integer $m \ge 2$,
+\begin{equation}\label{eq:chi1-ub}
+\chi_1(m) \le \sqrt{\frac{6}{\pi m}} + \frac{2}{(m-1)\pi^m}.
+\end{equation}
+For every integer $m \ge 3$,
+\begin{equation}\label{eq:chi2-lb}
+\chi_2(m) \ge \frac{2}{m+1} - \frac{2^{m-1}}{(m-2)(19/5)^{m-2}}.
+\end{equation}
+Consequently, $\chi_2(m) > \chi_1(m)^2$ holds for every integer $m \ge 25$ (and in fact for every $m \ge 22$).
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Proof of~\eqref{eq:chi1-ub}.} For every $u \in (0, \pi)$, the partial-fraction expansion of $\cot u$ gives
+\[
+\frac{d}{du}\log\!\left(\frac{\sin u}{u}\right) = \cot u - \frac{1}{u} = -\sum_{j=1}^\infty \frac{2 u}{\pi^2 j^2 - u^2} \le -\sum_{j=1}^\infty \frac{2 u}{\pi^2 j^2} = -\frac{u}{3}.
+\]
+Integrating over $[0, u]$ yields $0 < \frac{\sin u}{u} \le e^{-u^2/6}$ on $(0, \pi)$. Splitting~\eqref{eq:chi1-fourier} at $u = \pi$ and bounding $|\sin u / u| \le u^{-1}$ on $[\pi, \infty)$ gives
+\[
+\chi_1(m) \le \frac{2}{\pi} \int_0^\infty e^{-m u^2 / 6}\,du + \frac{2}{\pi} \int_\pi^\infty u^{-m}\,du = \sqrt{\frac{6}{\pi m}} + \frac{2}{(m-1)\pi^m}.
+\]
+
+\emph{Step 2: Proof of~\eqref{eq:chi2-lb}.} Expand $\frac{2 J_1(u)}{u} = \sum_{k=0}^\infty \frac{(-1)^k (u/2)^{2k}}{k!(k+1)!}$. For every $u \in (0, 19/5]$, consecutive term ratios satisfy $\frac{(u/2)^2}{(k+1)(k+2)} \le \frac{361/100}{6} = \frac{361}{600} < 1$ for all $k \ge 1$. Hence the alternating series satisfies:
+\begin{itemize}
+\item On $[0, 2\sqrt{2}]$: the ratio at $k=0$ is $u^2/8 \le 1$, so $\frac{2 J_1(u)}{u} \ge 1 - \frac{u^2}{8} \ge 0$.
+\item On $(0, 19/5]$: we first verify that $u \mapsto \frac{2 J_1(u)}{u}$ is strictly decreasing. By the Bessel identity $\frac{d}{du}(u^{-1} J_1(u)) = -u^{-1} J_2(u)$, it suffices to show $J_2(u) > 0$ on $(0, 19/5]$. In the power series $\frac{8 J_2(u)}{u^2} = \sum_{k=0}^\infty \frac{(-1)^k 2 (u/2)^{2k}}{k!(k+2)!}$, consecutive term ratios for $k \ge 1$ satisfy $\frac{(u/2)^2}{(k+1)(k+3)} \le \frac{361/100}{8} = \frac{361}{800} < 1$. Truncating at $k = 3$ (a negative term) therefore yields $\frac{8 J_2(u)}{u^2} > P(u^2)$ on $(0, 19/5]$, where $P(t) := 1 - \frac{t}{12} + \frac{t^2}{384} - \frac{t^3}{23040}$. Since $P'(t) = -\frac{(t-20)^2 + 240}{7680} < 0$ for all $t \in \R$, we have
+\[
+P(u^2) \ge P\!\left(\frac{361}{25}\right) = \frac{75{,}235{,}619}{360{,}000{,}000} > 0 \qquad \bigl(u \in (0, 19/5]\bigr),
+\]
+so $J_2(u) > 0$ and $u \mapsto \frac{2 J_1(u)}{u}$ is strictly decreasing on $[0, 19/5]$. Evaluating the $k = 5$ alternating lower bound at $u = 19/5$ (valid because term ratios are $< 1$ for all $k \ge 1$) yields
+\[
+\frac{2 J_1(u)}{u} \ge \frac{2 J_1(19/5)}{19/5} > \sum_{k=0}^5 \frac{(-1)^k (19/10)^{2k}}{k!(k+1)!} = \frac{5{,}335{,}536{,}865{,}199}{864{,}000{,}000{,}000{,}000} > 0
+\]
+for every $u \in [0, 19/5]$ (verified in exact rational arithmetic and in Lean~4 by \nolinkurl{j1_partial_sum_at_19_5_exact} and \nolinkurl{j2_lower_poly_at_19_5_exact}).
+\end{itemize}
+Splitting~\eqref{eq:chi2-fourier} into $[0, 2\sqrt{2}]$, $[2\sqrt{2}, 19/5]$, and $[19/5, \infty)$:
+\begin{itemize}
+\item On $[0, 2\sqrt{2}]$, substituting $v = u^2/8$ gives $\frac{1}{2}\int_0^{2\sqrt{2}} (1 - u^2/8)^m u\,du = 2\int_0^1 (1-v)^m\,dv = \frac{2}{m+1}$.
+\item On $[2\sqrt{2}, 19/5]$, the integrand is nonnegative and contributes $\ge 0$.
+\item On $[19/5, \infty)$, Bessel's integral $J_1(u) = \frac{1}{\pi}\int_0^\pi \cos(u \sin\theta - \theta)\,d\theta$ implies $|J_1(u)| \le 1$, so $|2 J_1(u)/u| \le 2/u$ and
+\[
+\left|\frac{1}{2}\int_{19/5}^\infty \left(\frac{2 J_1(u)}{u}\right)^m u\,du\right| \le \frac{1}{2}\int_{19/5}^\infty \frac{2^m}{u^{m-1}}\,du = \frac{2^{m-1}}{(m-2)(19/5)^{m-2}}.
+\]
+\end{itemize}
+Combining these three pieces establishes~\eqref{eq:chi2-lb}.
+
+\emph{Step 3: Positivity of the gap for all $m \ge 25$.} Let $\pi_l = 31415/10000 < \pi$. For every $m \ge 25$,
+\[
+\frac{2}{m+1} - \frac{6}{\pi m} > \frac{2}{m+1} - \frac{6}{\pi_l m} = \frac{(2\pi_l - 6)m - 6}{\pi_l m(m+1)} > \frac{1}{100\, m(m+1)},
+\]
+since $200 \pi_l m - 600(m+1) > \pi_l$ for all $m \ge 25$ (Lean theorem \texttt{all\_m\_main\_gap\_ge\_25}). Meanwhile, let $E_1(m) := m(m+1)\,\frac{2^{m-1}}{(m-2)(19/5)^{m-2}}$ and $E_2(m) := m(m+1)\,\frac{8}{(m-1)\pi^m}$. Setting $A = \sqrt{6/(\pi m)}$ and $B = 2/((m-1)\pi^m)$, for $m \ge 25$ we have $A < 1$ and $B < 1$, so $2A + B < 3 < 4$ and therefore $\chi_1(m)^2 - \frac{6}{\pi m} \le B(2A + B) < 4B = \frac{8}{(m-1)\pi^m} = \frac{E_2(m)}{m(m+1)}$. Both $E_1(m)$ and $E_2(m)$ are strictly decreasing for $m \ge 25$, since
+\begin{align*}
+\frac{E_1(m+1)}{E_1(m)} &= \frac{m+2}{m} \cdot \frac{m-2}{m-1} \cdot \frac{10}{19} < \frac{27}{25} \cdot \frac{10}{19} = \frac{54}{95} < 1, \\
+\frac{E_2(m+1)}{E_2(m)} &= \frac{m+2}{m} \cdot \frac{m-1}{m} \cdot \frac{1}{\pi} < \frac{27}{25 \pi} < 1.
+\end{align*}
+At $m = 25$, direct evaluation gives $E_1(25) = 2.1922\dots \times 10^{-5} < 10^{-4}$ and $E_2(25) = 8.0731\dots \times 10^{-11} < 10^{-9}$ (verified in \texttt{verify\_zero\_float.py}), so $100(E_1(m) + E_2(m)) < 1/2$ and thus for all $m \ge 25$,
+\[
+\chi_2(m) - \chi_1(m)^2 > \frac{1 - 100(E_1(m) + E_2(m))}{100\,m(m+1)} > \frac{1}{200\,m(m+1)} > 0. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main2}(c) and (d)]
+For $m = 3$,~\eqref{eq:chi2-m3-exact} and $\chi_1(3) = 3/4$ give $\chi_2(3) > \chi_1(3)^2 \iff 1 - \frac{3\sqrt{3}}{4\pi} > \frac{9}{16} \iff 12\sqrt{3} < 7\pi \iff 432 < 49\pi^2$, which follows from $\pi > 3.14$ since $49 \cdot 3.14^2 = 483.1204 > 432$ (Lean theorem \nolinkurl{disk_m3_exact_beats_9_16}). For $4 \le m \le 24$, \nolinkurl{verify_zero_float.py} computes certified 60-digit FLINT-Arb enclosures of $\frac{1}{2}\int_0^T (2 J_1(u)/u)^m u\,du$ (using the certified power series on $[0,1]$ and \texttt{acb.bessel\_j} on $[1,T]$ with $T = 120$ for $m=4$, $T = 40$ for $m=5$, $T = 20$ for $6 \le m \le 8$, and $T = 12$ for $9 \le m \le 24$) rigorously padded by the analytic tail bound $\frac{2^{m-1}}{(m-2) T^{m-2}}$, and verifies $\chi_2(m) > \chi_1(m)^2$ and $((1 - \delta_m)^{2(m-1)})^3 \chi_2(m)/\chi_1(m)^2 > 1$ with $\delta_m = 1/(400 m)$ for every $4 \le m \le 24$. Combined with Lemma~\ref{lem:all-m-tail} for $m \ge 25$, this proves~\eqref{eq:disk-beats-interval} for every integer $m \ge 3$. Moreover, for $m \ge 25$,~\eqref{eq:chi1-ub} implies $\chi_1(m)^2 \le \frac{6}{\pi m} + \frac{8}{(m-1)\pi^m} < \frac{2}{m}$, so Lemma~\ref{lem:all-m-tail} gives
+\[
+\frac{\chi_2(m)}{\chi_1(m)^2} = 1 + \frac{\chi_2(m) - \chi_1(m)^2}{\chi_1(m)^2} > 1 + \frac{1/(200\,m(m+1))}{2/m} = 1 + \frac{1}{400(m+1)}.
+\]
+Applying Theorem~\ref{thm:main2}(b) to $Q_N = I_1^{N-2} \times \widetilde{B}_2^2$ ($k = N-2$, $N-k = 2$, so $\frac{k(N-k)}{N} = \frac{2(N-2)}{N} \ge \frac{2}{3}$ and $\kappa_m(\widetilde{B}_2^2)/\kappa_m(I_1) = (\chi_2(m)/\chi_1(m)^2)^{1/2}$), setting $\delta = 1/(3000 m^2)$ for $m \ge 25$ and applying Bernoulli's inequality yields
+\begin{align*}
+\left(\frac{\int_{U_\delta} D_{\lambda_m}(\chi_{Q_N}^{(m)})}{\vol_N(Q_N \cap U_\delta)}\right)^3 &\ge (1 - \delta)^{6(m-1)} \frac{\chi_2(m)}{\chi_1(m)^2} \\
+&> \left(1 - \frac{1}{500 m}\right)\!\left(1 + \frac{1}{400(m+1)}\right) = 1 + \frac{100 m - 401}{200{,}000\, m(m+1)} > 1
+\end{align*}
+for every $m \ge 25$ (Lean theorem \nolinkurl{delta_m_ge_25_margin}), completing the proof of~(c).
+
+For~(d), we evaluate $\vol_4\bigl(\{(u,v) \in P_{\mathrm{oct}}^2 : u+v \in P_{\mathrm{oct}}\}\bigr) = \iint_{P_{\mathrm{oct}}} g(x,y)\,dx\,dy$ where $g(x,y) := \vol_2\bigl(P_{\mathrm{oct}} \cap (P_{\mathrm{oct}} - (x,y))\bigr)$. By the $D_4$ symmetry of $P_{\mathrm{oct}}$, the integral equals $8 \iint_W g(x,y)\,dx\,dy$ over the fundamental wedge $W = \{0 \le y \le x \le 2,\, x + y \le 3\}$. For $(x,y) \in W$, the intersection $P_{\mathrm{oct}} \cap (P_{\mathrm{oct}} - (x,y))$ consists of all $(u,v)$ satisfying
+\[
+-2 \le u \le 2-x, \quad -2 \le v \le 2-y, \quad -3 \le u+v \le 3-x-y, \quad -3 \le u-v \le 3-x+y.
+\]
+This is the rectangle $[-2, 2-x] \times [-2, 2-y]$ of area $(4-x)(4-y)$ minus four corner right isosceles triangles:
+\begin{itemize}
+\item at $(2-x, 2-y)$: $u+v > 3-x-y$ has leg $(4-x-y) - (3-x-y) = 1$, area $1/2$;
+\item at $(-2, -2)$: $u+v < -3$ has leg $4 - 3 = 1$, area $1/2$;
+\item at $(2-x, -2)$: $u-v > 3-x+y$ has leg $\max(0, (4-x)-(3-x+y)) = (1-y)_+$, area $(1-y)_+^2/2$;
+\item at $(-2, 2-y)$: $v-u > 3$ has leg $\max(0, (4-y)-3) = (1-y)_+$, area $(1-y)_+^2/2$.
+\end{itemize}
+Because $0 \le y \le x \le 2$, the cuts on each side of the rectangle are disjoint: on the top edge $v = 2-y$, $1 - x \ge -1 - y$ (since $x - y \le 2$); on the bottom edge $v = -2$, $1 - x + y \ge -1$ (since $x - y \le 2$); on the right edge $u = 2-x$, $1 - y > -1 - y$; and on the left edge $u = -2$, $-1 < 1$. Therefore, throughout $W$,
+\[
+g(x,y) = (4-x)(4-y) - 1 - (1-y)_+^2.
+\]
+Splitting $W$ into $W_1 = \{0 \le y \le 1,\, y \le x \le 2\}$ and $W_2 = \{1 \le y \le 3/2,\, y \le x \le 3-y\}$ gives
+\begin{align*}
+I_{W_1} &= \int_0^1 \int_y^2 \bigl((4-x)(4-y) - 1 - (1-y)^2\bigr)\,dx\,dy = \int_0^1 \left(20 - 16y + 2y^2 + \frac{y^3}{2}\right) dy = \frac{307}{24}, \\
+I_{W_2} &= \int_1^{3/2} \int_y^{3-y} \bigl((4-x)(4-y) - 1\bigr)\,dx\,dy = \int_1^{3/2} \left(27 - \frac{51}{2}y + 5y^2\right) dy = \frac{73}{48}.
+\end{align*}
+Hence the $4$-dimensional volume is $8(\frac{307}{24} + \frac{73}{48}) = \frac{229}{2}$, and normalizing by $\vol_2(P_{\mathrm{oct}})^2 = 14^2 = 196$ gives $\chi_{\widetilde{P}_{\mathrm{oct}}}^{(3)}(0) = \frac{229}{392}$. Comparing with $\chi_{I_1}^{(3)}(0)^2 = \frac{9}{16}$ gives the ratio $\frac{229/392}{9/16} = \frac{458}{441} > 1$. For any $N \ge 3$, we have $\frac{N-2}{N} \ge \frac{1}{3}$ (Lean theorem \texttt{conj6\_dim\_exponent\_ge\_third}), so taking $\delta = 1/500$ in~\eqref{eq:conj6-ratio} yields
+\[
+\left(\frac{\int_{U_{1/500}} D_{\lambda_3}(\chi_{Q_N^{\mathrm{oct}}}^{(3)})}{\vol_N(Q_N^{\mathrm{oct}} \cap U_{1/500})}\right)^3 \ge \left(\frac{499}{500}\right)^{12} \cdot \frac{458}{441} > 1
+\]
+(verified in exact integer arithmetic in Lean, \texttt{poct\_m3\_compact\_witness\_delta\_500}).
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main3}: Strict Ball Monotonicity and Classification}{Proof of Theorem 1.3: Strict Ball Monotonicity and Classification}}\label{sec:ball-mono}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main3}(a)]
+By~\eqref{eq:L-ball}, $L_{B_2^m}^2 = \frac{1}{\pi} a_m$ where $a_m := \frac{\Gamma(m/2+1)^{2/m}}{m+2}$. Raising $a_m > a_{m+1}$ to the power $m(m+1)/2$, strict monotonicity $L_{B_2^m} > L_{B_2^{m+1}}$ is equivalent to
+\begin{equation}\label{eq:mono-equiv}
+\left(\frac{m+3}{m+2}\right)^{m(m+1)/2} > \frac{\Gamma((m+1)/2+1)^m}{\Gamma(m/2+1)^{m+1}}.
+\end{equation}
+For $1 \le m \le 10$,~\eqref{eq:mono-equiv} is verified explicitly: for $m = 1$, $a_1 > a_2 \iff \pi > 3$; for $m = 2$, $a_2 > a_3 \iff 125/36 > \pi$; and for $1 \le m \le 11$, certified 60-digit FLINT-Arb enclosures in \texttt{verify\_zero\_float.py} verify $L_{B_2^m}^2 > L_{B_2^{m+1}}^2$ (Table~\ref{tab:ball-L}).
+
+For all $m \ge 11$, apply H\"older's inequality to $\Gamma(x + 1/2) = \int_0^\infty (t^{x-1}e^{-t})^{1/2}(t^x e^{-t})^{1/2}\,dt$ at $x = m/2 + 1$:
+\[
+\Gamma\!\left(\frac{m+1}{2}+1\right) < \sqrt{\Gamma\!\left(\frac{m}{2}+1\right)\Gamma\!\left(\frac{m}{2}+2\right)} = \sqrt{\frac{m+2}{2}}\,\Gamma\!\left(\frac{m}{2}+1\right).
+\]
+Thus the right-hand side of~\eqref{eq:mono-equiv} is strictly less than $\frac{((m+2)/2)^{m/2}}{\Gamma(m/2+1)}$. By Stirling's lower bound $\Gamma(y+1) \ge \sqrt{2\pi y}\,(y/e)^y$ at $y = m/2$, we obtain
+\begin{multline*}
+\log\frac{\Gamma(m/2+1)\,((m+3)/(m+2))^{m(m+1)/2}}{((m+2)/2)^{m/2}} \\
+\ge \frac{1}{2}\log(\pi m) - \frac{m}{2}\log\!\left(1 + \frac{2}{m}\right) - \frac{m}{2} + \frac{m(m+1)}{2}\log\!\left(1 + \frac{1}{m+2}\right).
+\end{multline*}
+Using the elementary bounds $\log(1+u) \le u$ (at $u = 2/m$) and $\log(1+v) \ge v - v^2/2$ (at $v = 1/(m+2)$), together with the exact algebraic identity (Lean theorems \texttt{stirling\_diff\_identity} and \texttt{stirling\_diff\_bound})
+\[
+-\frac{m}{2} + \frac{m(m+1)}{2}\left(\frac{1}{m+2} - \frac{1}{2(m+2)^2}\right) = -\frac{m(3m+5)}{4(m+2)^2} > -\frac{3}{4},
+\]
+we deduce that the logarithm above is strictly greater than $\frac{1}{2}\log(\pi m) - 1 - \frac{3}{4} = \frac{1}{2}\log(\pi m) - \frac{7}{4}$. For all $m \ge 11$, $\pi m \ge 11\pi = 34.5575\dots > 33.1154\dots = e^{7/2}$, proving~\eqref{eq:mono-equiv} for every $m \ge 11$. Finally, Stirling's asymptotic yields $\lim_{m\to\infty} L_{B_2^m} = 1/\sqrt{2\pi e}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main3}(b)]
+Let $K = \prod_{j=1}^r \lambda_j B_2^{n_j}$ be isotropic of unit volume, and write $V_j := \vol_{n_j}(\lambda_j B_2^{n_j}) = \omega_{n_j} \lambda_j^{n_j}$. Then $\prod_{j=1}^r V_j = 1$, and isotropy gives $L_K = \lambda_j/\sqrt{n_j+2} = V_j^{1/n_j} L_{B_2^{n_j}}$ for every $j$, hence
+\begin{equation}\label{eq:ball-prod-Vj}
+V_j = \left(\frac{L_K}{L_{B_2^{n_j}}}\right)^{n_j}, \qquad L_K = \prod_{j=1}^r L_{B_2^{n_j}}^{n_j / n}.
+\end{equation}
+We verify the four equivalences:
+\begin{itemize}
+\item[(iv) $\Rightarrow$ (iii):] If $n_1 = \dots = n_r = d$, then~\eqref{eq:ball-prod-Vj} gives $L_K = L_{B_2^d}$ and $V_j = 1$ for every $j$.
+\item[(iii) $\Rightarrow$ (ii):] If $V_j = 1$ for every $j$, then $K = \prod_{j=1}^r \widetilde{B}_2^{n_j}$ is a Cartesian product of unit-volume Euclidean balls. By Vaaler's Theorem~1~\cite[Theorem~1, p.~544]{Vaaler1979}, $\int_{\R^k} \mathbf{1}_K(Ax)\,dx \ge |\det(A^\top A)|^{-1/2}$ for every full-rank $n \times k$ matrix $A$. Since $K$ is isotropic ($\Omega_K = L_K^2 I_n$), $(\det \Omega_K)^{-k/(2n)} |\det(A^\top \Omega_K^{-1} A)|^{-1/2} = |\det(A^\top A)|^{-1/2}$, so~\eqref{eq:vaaler-53} holds.
+\item[(ii) $\Rightarrow$ (i):] Restricting~\eqref{eq:vaaler-53} to isotropic $K$ and matrices $A$ with orthonormal columns spanning $H$ gives $\vol_k(K \cap H) \ge 1$.
+\item[(i) $\Rightarrow$ (iv):] Suppose that $n_1, \dots, n_r$ are not all equal, and choose $i$ minimizing $n_i$. By Theorem~\ref{thm:main3}(a), $L_{B_2^{n_i}} \ge L_{B_2^{n_j}}$ for all $j$, with strict inequality for some $j$. Hence the weighted geometric mean satisfies $L_K = \prod_{j=1}^r L_{B_2^{n_j}}^{n_j/n} < L_{B_2^{n_i}}$. Taking $H$ to be the $n_i$-dimensional coordinate subspace of the $i$-th factor,~\eqref{eq:ball-prod-Vj} gives $\vol_{n_i}(K \cap H) = V_i = (L_K / L_{B_2^{n_i}})^{n_i} < 1$, which contradicts~(i). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main4}: Codimension Phase Transition and Exact Bathtub Rigidity}{Proof of Theorem 1.4: Codimension Phase Transition and Exact Bathtub Rigidity}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main4}(a)]
+Let $K \subset \R^n$ be an origin-symmetric isotropic convex body of unit volume and $H \subset \R^n$ a $k$-dimensional linear subspace ($1 \le k \le n-1$, $m = n-k$). Identify $\R^n = H \times H^\perp \cong \R^k \times \R^m$, and define the marginal density
+\[
+f(y) := \vol_k\bigl(K \cap (H + y)\bigr), \qquad y \in H^\perp \cong \R^m.
+\]
+Its support is the compact origin-symmetric convex projection $P := P_{H^\perp}(K)$, and $\int_{\R^m} f(y)\,dy = \vol_n(K) = 1$. By the Brunn-Minkowski inequality, $f^{1/k}$ is concave on $P$, so $f$ is continuous on $\intset(P)$ and even. In particular, $0 \le f(y) \le f(0) = \vol_k(K \cap H)$ for every $y \in \R^m$.
+
+Define $r > 0$ uniquely by $\omega_m r^m f(0) = 1$, and put $g(y) := f(0) \mathbf{1}_{r B_2^m}(y)$, so $\int_{\R^m} g(y)\,dy = 1$. For every $y \in \R^m$,
+\begin{equation}\label{eq:bathtub-ptw}
+(|y|^2 - r^2)\bigl(f(y) - g(y)\bigr) \ge 0,
+\end{equation}
+because for $|y| \le r$ we have $|y|^2 - r^2 \le 0$ and $f(y) - g(y) = f(y) - f(0) \le 0$, whereas for $|y| > r$ we have $|y|^2 - r^2 > 0$ and $f(y) - g(y) = f(y) \ge 0$. Integrating~\eqref{eq:bathtub-ptw} over $\R^m$ and using $\int f = \int g = 1$ together with isotropy of $K$ ($\int_{\R^m} |y|^2 f(y)\,dy = m L_K^2$) yields
+\begin{equation}\label{eq:bathtub-int}
+m L_K^2 = \int_{\R^m} |y|^2 f(y)\,dy \ge \int_{r B_2^m} |y|^2 f(0)\,dy = \frac{m}{m+2}\, r^2 = \frac{m}{m+2} \bigl(\omega_m f(0)\bigr)^{-2/m}.
+\end{equation}
+Rearranging~\eqref{eq:bathtub-int} and using $L_{B_2^m}^2 = \omega_m^{-2/m}/(m+2)$ produces~\eqref{eq:bathtub-repair}:
+\[
+f(0) = \vol_k(K \cap H) \ge \frac{1}{\omega_m \bigl((m+2) L_K^2\bigr)^{m/2}} = \left(\frac{L_{B_2^m}}{L_K}\right)^m.
+\]
+
+\medskip
+\noindent\emph{Exact equality rigidity.} If $K = (K \cap H) \times r B_2^m$ with $r = \sqrt{m+2}\, L_K$, then $f(y) = f(0) \mathbf{1}_{r B_2^m}(y)$ identically and equality holds in~\eqref{eq:bathtub-int}. Conversely, suppose equality holds in~\eqref{eq:bathtub-repair}. Then equality holds in~\eqref{eq:bathtub-int}, so the nonnegative integrand~\eqref{eq:bathtub-ptw} vanishes almost everywhere on $\R^m$. Hence $f(y) = f(0)$ for almost every $y \in r B_2^m$ and $f(y) = 0$ for almost every $y \notin r B_2^m$. Since $f$ is continuous on $\intset(P)$, positive on $\intset(P)$, and vanishes outside the closed convex set $P$, it follows that $P = r B_2^m$ and $f(y) = f(0)$ for every $y \in \intset(r B_2^m)$.
+
+For each $y \in \intset(r B_2^m)$, define the compact convex fiber $F_y := \{x \in H : (x, y) \in K\}$. By origin-symmetry of $K$, $F_{-y} = -F_y$; by convexity of $K$, $\frac{1}{2} F_y + \frac{1}{2} F_{-y} \subseteq F_0$. Since $\vol_k(F_y) = \vol_k(F_{-y}) = \vol_k(F_0) = f(0) > 0$, the equality condition of the Brunn-Minkowski inequality~\cite{Gardner2002,Schneider2014} implies that $F_y$ and $F_{-y}$ are translates of $F_0$: there exists a unique vector $v(y) \in H$ (namely the barycenter of $F_y$, as $F_0$ is symmetric about $0$) such that $F_y = F_0 + v(y)$.
+
+We show that $v : \intset(r B_2^m) \to H$ is linear. Clearly $v(0) = 0$. For any $y_1, y_2 \in \intset(r B_2^m)$ and $t \in [0, 1]$, convexity of $K$ implies
+\[
+F_0 + (1-t)v(y_1) + t v(y_2) = (1-t)F_{y_1} + t F_{y_2} \subseteq F_{(1-t)y_1 + t y_2} = F_0 + v\bigl((1-t)y_1 + t y_2\bigr).
+\]
+Because both compact convex sets have the same positive volume $f(0)$, they coincide, so $v((1-t)y_1 + t y_2) = (1-t)v(y_1) + t v(y_2)$. Since $v$ is affine on the open ball $\intset(r B_2^m)$ with $v(0) = 0$, there exists a unique linear map $T : H^\perp \to H$ such that $v(y) = T y$ for all $y \in \intset(r B_2^m)$. Let $C := \{(x + T y, y) : x \in F_0,\, y \in r B_2^m\}$. Since $C$ is the closure of $\{(x + T y, y) : x \in F_0,\, y \in \intset(r B_2^m)\} \subseteq K$ and $K$ is closed, we have $C \subseteq K$. Conversely, for any $(x_0, y_0) \in K$, convexity with $0 \in K$ implies $(t x_0, t y_0) \in K$ with $t y_0 \in \intset(r B_2^m)$ for every $t \in (0, 1)$, hence $(t x_0, t y_0) \in C$; letting $t \uparrow 1$ yields $(x_0, y_0) \in C$ because $C$ is closed. Thus
+\[
+K = \bigl\{(x + T y, y) : x \in F_0,\, y \in r B_2^m\bigr\}.
+\]
+Finally, invoke the off-diagonal isotropy condition $\int_K x_H y^\top \, dx_H \, dy = 0$. Changing variables $x_H = x + T y$ (unit Jacobian for each fixed $y$) and using $\int_{F_0} x\,dx = 0$ by origin-symmetry of $F_0$ gives
+\[
+0 = \int_{r B_2^m} \int_{F_0} (x + T y) y^\top \, dx \, dy = T \cdot f(0) \int_{r B_2^m} y y^\top \, dy = T \cdot \bigl(L_K^2 I_m\bigr).
+\]
+Since $L_K > 0$, we conclude $T = 0$, and hence $K = F_0 \times r B_2^m = (K \cap H) \times r B_2^m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main4}(b) and (c)]
+\emph{Part (b)(i): Unconditional $n = 2$ affirmation.} In $\R^2$, every origin-symmetric convex body $K$ satisfies the sharp planar isotropic constant upper bound $L_K \le 1/\sqrt{12}$, with equality if and only if $K$ is a parallelogram~\cite{CampiColesantiGronchi1999,BisztriczkyBoroczky2001,BGVV2014}. Applying~\eqref{eq:bathtub-repair} with $n=2, k=1, m=1$ (where $L_{B_2^1} = 1/\sqrt{12}$; this coincides with Hensley's sharp lower bound~\cite{Hensley1980,Ball1988,Fradelizi1999}) gives
+\[
+\vol_1(K \cap H) \ge \frac{1}{2\sqrt{3}\, L_K} \ge 1.
+\]
+Equality holds if and only if both $L_K = 1/\sqrt{12}$ (so $K$ is a unit-area isotropic parallelogram $T([-1/2, 1/2]^2)$ with $|\det T| = 1$ and $\frac{1}{12} T T^\top = \Omega_K = \frac{1}{12} I_2$, hence $T \in O(2)$ and $K$ is a rotated unit square) and equality holds in~\eqref{eq:bathtub-repair}, which by Part~(a) means $K = (K \cap H) \times [-1/2, 1/2]$, i.e., $H$ is parallel to a side of $K$.
+
+\emph{Part (b)(ii): Codimension-$1$ threshold.} For $m = n - k = 1$,~\eqref{eq:bathtub-repair} reads $\vol_{n-1}(K \cap H) \ge 1/(2\sqrt{3}\, L_K)$, which is $\ge 1$ whenever $L_K \le 1/\sqrt{12}$ (for $\ell_p^n$-balls $B_p^n$, $1 \le p \le \infty$, it is classical that $L_{B_p^n} \le 1/\sqrt{12}$; see~\cite{MeyerPajor1988,Schmuckenschlager1998,BGVV2014}). Conversely, if $K_1 \subset \R^{n-1}$ is an origin-symmetric isotropic convex body with $L_{K_1} > 1/\sqrt{12}$, then applying Theorem~\ref{thm:main1}(a) with $k = n-1, m = 1$, and $K_2 = [-1/2, 1/2]$ produces an isotropic body $K = \lambda_1 K_1 \times [-\lambda_2/2, \lambda_2/2] \subset \R^n$ with $\vol_{n-1}(K \cap (\R^{n-1}\times \{0\})) = (1/(\sqrt{12}\, L_{K_1}))^{(n-1)/n} < 1$.
+
+\emph{Part (c): Extremality of $K_{n,k}$.} For any jointly isotropic product $K = \lambda_1 K_1 \times \lambda_2 K_2$ with $L_{K_1} \le 1/\sqrt{12}$, Theorem~\ref{thm:main1}(a) gives $\vol_k(K \cap (\R^k \times \{0\})) = (L_{K_2}/L_{K_1})^{km/n}$. Among all convex bodies $K_2 \subset \R^m$, the isotropic constant $L_{K_2}$ is uniquely minimized by ellipsoids, attaining $L_{B_2^m}$~\cite{MilmanPajor1989,BGVV2014}. Therefore $(L_{K_2}/L_{K_1})^{km/n} \ge (\sqrt{12}\, L_{B_2^m})^{km/n}$, with equality if and only if $L_{K_1} = 1/\sqrt{12}$ and $K_2$ is an ellipsoid.
+\end{proof}
+
+\section{Verification Architecture and Formalization Scope}
+
+All numerical constants, exact rational identities, interval enclosures, and algebraic bounds in this paper are verified across four independent computational layers in the public MIT repository \texttt{https://github.com/lluiseriksson/vaaler-conjecture-resolution}:
+\begin{enumerate}
+\item \textbf{Zero-float exact rational and FLINT-Arb certification (\nolinkurl{verify/verify_zero_float.py}):} Strictly audited via Python's \texttt{ast} module with \nolinkurl{AST_AUDIT=(0, 0, 0)} (zero floating-point constants, zero complex constants, zero true-division nodes). Verifies all exact $\Q$ polytope identities, 60-digit FLINT-Arb enclosures for cylinders $K_{n,k}$, smooth bodies $K_{3,1}^{(2s)}$, Bessel integrals $\chi_2(m)$ for $4 \le m \le 24$ padded by exact analytic tails, and ball monotonicity $1 \le m \le 12$.
+\item \textbf{55-digit independent \texttt{mpmath} check (\nolinkurl{verify/hp_check.py}):} Independently recomputes all section volumes, Beta/Gamma formulas, Bessel quadratures, and finite compact witnesses to 55 decimal digits (\nolinkurl{HP_ALL_PASS}).
+\item \textbf{Adversarial test suite (\nolinkurl{tests/test_suite.py}):} Runs under \texttt{pytest -v -W error} (9 tests, 0 warnings), including negative controls confirming that $m = 2$ Conjecture~6 holds, $n = 2$ regular $2j$-gons satisfy $\vol_1 \ge 1$, homogeneous ball products give ratio~$1$, $K_{3,1}^{(2s)}$ crosses below~$1$ sharply at $s = 6$, and $\delta = 1/100$ fails the conservative convexity bound while $\delta = 1/500$ succeeds.
+\item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization (\nolinkurl{lean/VaalerConjecture.lean} and \nolinkurl{lean/AuditAxioms.lean}):} Compiles with \nolinkurl{-DwarningAsError=true}, zero external libraries (no Mathlib), zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}, and passes fresh kernel replay via \texttt{leanchecker}. All 38 declarations have kernel axiom dependencies contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$ (with zero \texttt{Classical.choice}).
+\end{enumerate}
+
+Table~\ref{tab:lean-scope} states the exact correspondence between theorems in this paper and the Lean~4.36.0 formalization, explicitly separating what is kernel-checked in Lean from the analytic arguments established on paper and verified in \texttt{verify\_zero\_float.py}.
+
+\begin{table}[ht]
+\centering
+\caption{Honest formalization scope: correspondence between paper results and the 38 Lean~4.36.0 declarations in \nolinkurl{lean/VaalerConjecture.lean} (all with kernel axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
+\label{tab:lean-scope}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{5.5cm}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4.36.0 Declarations (\texttt{Init}-only)} & \textbf{Analytic / Non-Lean Component} \\
+\midrule
+Theorem~\ref{thm:main1}(a) Product law & \nolinkurl{pow_mul_cancel_nat}, \nolinkurl{product_section_cleared_denom}, \nolinkurl{nat_pow_lt_pow_all} & Fubini covariance factorization and real-exponent root extraction \\
+Theorem~\ref{thm:main1}(b) Cylinders & \nolinkurl{cylinder_n3_k1_pi_gt_3}, \nolinkurl{exp_decay_base_lt_one} & Gamma volume of $B_2^m$, Stirling decay bound, FLINT-Arb values \\
+Theorem~\ref{thm:main1}(c) Polytopes & \nolinkurl{poct_area_exact}, \nolinkurl{poct_corner_x2_exact}, \nolinkurl{poct_int_x2_exact}, \nolinkurl{poct_isotropic_sq_lt_cube}, \nolinkurl{poct_all_dim_refutation}, \nolinkurl{cross_polytope_B1_4_ratio} & Integral setup for $P_{\mathrm{oct}}$, $B_1^4$, and smooth $K_{n,k}^{(2s)}$ Beta-function limit \\
+Theorem~\ref{thm:main2}(a) to (c) Conjecture~6 & \nolinkurl{j1_alternating_ratio_lt_one}, \nolinkurl{j1_partial_sum_at_19_5_exact}, \nolinkurl{j2_lower_poly_at_19_5_exact}, \nolinkurl{disk_m3_exact_beats_9_16}, \nolinkurl{all_m_main_gap_ge_25}, \nolinkurl{delta_m_ge_25_margin}, \nolinkurl{irwin_hall_m3_sq} to \nolinkurl{m6_val} & Anderson's theorem ($m=2$), Lemma~\ref{lem:conv-lb}, Fourier inversion, FLINT-Arb enclosures ($4 \le m \le 24$), tail monotonicity ($m \ge 25$) \\
+Theorem~\ref{thm:main2}(d) $P_{\mathrm{oct}}$ at $m=3$ & \nolinkurl{poct_I_W1_exact}, \nolinkurl{poct_I_W2_exact}, \nolinkurl{poct_vol4_exact}, \nolinkurl{poct_chi3_gt_interval_sq}, \nolinkurl{poct_m3_compact_witness_delta_500}, \nolinkurl{conj6_dim_exponent_ge_third}, \nolinkurl{poct_m3_negative_control_delta_100} & $D_4$-wedge decomposition of $P_{\mathrm{oct}} \cap (P_{\mathrm{oct}} - (x,y))$ and iterated calculus evaluation \\
+Theorem~\ref{thm:main3} Ball classification & \nolinkurl{ball_mono_m1_m2}, \nolinkurl{ball_mono_m2_m3}, \nolinkurl{stirling_diff_identity}, \nolinkurl{stirling_diff_bound} & H\"older inequality for $\Gamma$, Stirling bound ($m \ge 11$), FLINT-Arb ($1 \le m \le 11$), Vaaler's Theorem~1 \\
+Theorem~\ref{thm:main4} Phase transition & (Analytic paper theorem) & Bathtub rearrangement, Brunn-Minkowski equality, off-diagonal isotropy shear killing, planar $L_K \le 1/\sqrt{12}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\appendix
+
+\section{Exact Certificate Tables}
+
+Every numerical entry in Tables~\ref{tab:cyl-smooth}, \ref{tab:conj6-m}, and \ref{tab:ball-L} is reproduced verbatim from \nolinkurl{verify/verify_zero_float.py} (60-digit FLINT-Arb enclosures and exact rationals in $\Q$).
+
+\begin{table}[ht]
+\centering
+\caption{Certified section volumes for isotropic cylinders $K_{n,k} = [-a,a]^k \times r B_2^{n-k}$ (left) and smooth real-analytic non-product bodies $K_{3,1}^{(2s)}$ in $\R^3$ (right), from \nolinkurl{verify/verify_zero_float.py}.}
+\label{tab:cyl-smooth}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ccc@{\quad}ccc}
+\toprule
+$(n, k)$ & $\vol_k(K_{n,k} \cap (\R^k \times \{0\}))$ & Sign & $s$ (deg $2s$) & $(\vol_1)^3$ & $\vol_1(K_{3,1}^{(2s)} \cap \R e_1)$ \\
+\midrule
+$(3, 1)$ & $0.9847450218426965$ & $< 1$ & $4$ (deg $8$)  & $1.030087590583227$  & $1.009930260381928$ \\
+$(4, 1)$ & $0.9706374939766730$ & $< 1$ & $5$ (deg $10$) & $1.005030278233737$  & $1.001673955719947$ \\
+$(4, 2)$ & $0.9772050238058398$ & $< 1$ & $6$ (deg $12$) & $0.9907855450715188$ & $0.9969190324111083$ \\
+$(5, 2)$ & $0.9534354626616646$ & $< 1$ & $8$ (deg $16$) & $0.9759508374030264$ & $0.9919184773975631$ \\
+$(6, 3)$ & $0.9421371447133160$ & $< 1$ & $10$ (deg $20$)& $0.9687518344748387$ & $0.9894735269919714$ \\
+$(10, 4)$& $0.8433156575305609$ & $< 1$ & $\infty$ ($K_{3,1}$) & $0.9549296585513720$ & $0.9847450218426965$ \\
+$(10, 5)$& $0.8549776675403494$ & $< 1$ & \multicolumn{3}{l}{Polytope $P_{\mathrm{oct}}$ ($n=3, k=1$): $(\vol_1)^3 = 47/49$,} \\
+$(20, 8)$& $0.6153199682954205$ & $< 1$ & \multicolumn{3}{l}{$\vol_1 = (47/49)^{1/3} = 0.9862051345570797$} \\
+$(20,10)$& $0.6262041497518251$ & $< 1$ & \multicolumn{3}{l}{Decay rate $(6/(\pi e))^{1/8} = 0.9568378840098909$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Certified comparison of $\chi_2(m) = \chi_{\widetilde{B}_2^2}^{(m)}(0)$ (FLINT-Arb with analytic tail bound $\frac{2^{m-1}}{(m-2)T^{m-2}}$) against exact rational $\chi_1(m)^2 = (\chi_{I_1}^{(m)}(0))^2$ for representative $m \in \{3, \dots, 24\}$ (for $m \ge 20$, the exact 15 to 21 digit fractions $\chi_1(m)$ from~\eqref{eq:chi1-fourier} are printed in \nolinkurl{verify/verify_zero_float.py}). All 22 values $3 \le m \le 24$ pass strictly in \nolinkurl{verify/verify_zero_float.py}; all $m \ge 25$ are proved analytically by Lemma~\ref{lem:all-m-tail}.}
+\label{tab:conj6-m}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{cccccc}
+\toprule
+$m$ & Exact $\chi_1(m) \in \Q$ & $T$ & Certified $\chi_2(m)$ enclosure & Ratio $\chi_2(m)/\chi_1(m)^2$ & $\delta_m$ \\
+\midrule
+$3$  & $3/4$           & exact & $[0.5865033284336560 \pm 3.72 \times 10^{-17}]$ & $[1.042672583882055 \pm 4.52 \times 10^{-17}]$ & $1/1200$ \\
+$4$  & $2/3$           & $120$ & $[0.460 \pm 6.58 \times 10^{-4}]$               & $[1.034 \pm 7.71 \times 10^{-4}]$              & $1/1600$ \\
+$5$  & $115/192$       & $40$  & $[0.373 \pm 4.01 \times 10^{-4}]$               & $[1.041 \pm 6.30 \times 10^{-4}]$              & $1/2000$ \\
+$6$  & $11/20$         & $20$  & $[0.3149 \pm 7.88 \times 10^{-5}]$              & $[1.041 \pm 2.69 \times 10^{-4}]$              & $1/2400$ \\
+$7$  & $5887/11520$    & $20$  & $[0.27213 \pm 4.52 \times 10^{-6}]$             & $[1.0421 \pm 5.59 \times 10^{-5}]$             & $1/2800$ \\
+$8$  & $151/315$       & $20$  & $[0.239596 \pm 6.60 \times 10^{-7}]$            & $[1.04267 \pm 2.63 \times 10^{-6}]$            & $1/3200$ \\
+$12$ & $655177/1663200$& $12$  & $[0.16203943 \pm 3.90 \times 10^{-9}]$          & $[1.0442209 \pm 3.70 \times 10^{-8}]$          & $1/4800$ \\
+$16$ & $2330931341/6810804000$ & $12$ & $[0.12239657023 \pm 5.24 \times 10^{-12}]$ & $[1.0449777671 \pm 3.78 \times 10^{-11}]$ & $1/6400$ \\
+$20$ & $\chi_1(20)$ (exact) & $12$ & $[0.09833363022237 \pm 2.69 \times 10^{-15}]$ & $[1.04542782955 \pm 3.07 \times 10^{-13}]$ & $1/8000$ \\
+$22$ & $\chi_1(22)$ (exact) & $12$ & $[0.089531882002055 \pm 1.55 \times 10^{-16}]$ & $[1.04559073234 \pm 9.24 \times 10^{-13}]$ & $1/8800$ \\
+$24$ & $\chi_1(24)$ (exact) & $12$ & $[0.082176067528153 \pm 1.19 \times 10^{-16}]$ & $[1.04572617620 \pm 3.14 \times 10^{-12}]$ & $1/9600$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Certified Euclidean ball isotropic constants $L_{B_2^m}$ for $1 \le m \le 12$ and asymptotic limit $L_{B_2^\infty} = 1/\sqrt{2\pi e}$, from \nolinkurl{verify/verify_zero_float.py}.}
+\label{tab:ball-L}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{cccccc}
+\toprule
+$m$ & $L_{B_2^m}$ & $m$ & $L_{B_2^m}$ & $m$ & $L_{B_2^m}$ \\
+\midrule
+$1$ & $0.2886751345948129$ & $5$  & $0.2711385600736271$ & $9$  & $0.2640661941598578$ \\
+$2$ & $0.2820947917738781$ & $6$  & $0.2688883246551021$ & $10$ & $0.2628769850867063$ \\
+$3$ & $0.2774291735052846$ & $7$  & $0.2670168708809174$ & $11$ & $0.2618296303494026$ \\
+$4$ & $0.2739094004954172$ & $8$  & $0.2654308934172766$ & $12$ & $0.2608988033695794$ \\
+\midrule
+\multicolumn{6}{c}{$\lim_{m\to\infty} L_{B_2^m} = 1/\sqrt{2\pi e} = 0.2419707245191433$} \\
+\multicolumn{6}{c}{Stirling threshold: $11\pi = 34.557519\dots > 33.115452\dots = e^{7/2}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Anderson1955}
+T. W. Anderson,
+\emph{The integral of a symmetric unimodal function over a symmetric convex set and some probability inequalities},
+Proc. Amer. Math. Soc. \textbf{6} (1955), 170 to 176.
+
+\bibitem{Ball1986}
+K. Ball,
+\emph{Cube slicing in $\R^n$},
+Proc. Amer. Math. Soc. \textbf{97} (1986), no.~3, 465 to 473.
+
+\bibitem{Ball1988}
+K. Ball,
+\emph{Logarithmically concave functions and sections of convex sets in $\R^n$},
+Studia Math. \textbf{88} (1988), no.~1, 69 to 84.
+
+\bibitem{BisztriczkyBoroczky2001}
+T. Bisztriczky and K. B\"or\"oczky Jr.,
+\emph{About the centroid body and the ellipsoid of inertia},
+Mathematika \textbf{48} (2001), no.~1 to 2, 1 to 13.
+
+\bibitem{BGVV2014}
+S. Brazitikos, A. Giannopoulos, P. Valettas, and B.-H. Vritsiou,
+\emph{Geometry of Isotropic Convex Bodies},
+Mathematical Surveys and Monographs, vol.~196, American Mathematical Society, Providence, RI, 2014.
+
+\bibitem{CampiColesantiGronchi1999}
+S. Campi, A. Colesanti, and P. Gronchi,
+\emph{A note on Sylvester's problem for random polytopes in a convex body},
+Rend. Istit. Mat. Univ. Trieste \textbf{31} (1999), no.~1 to 2, 79 to 94.
+
+\bibitem{Fradelizi1999}
+M. Fradelizi,
+\emph{Hyperplane sections of convex bodies in isotropic position},
+Beitr\"age Algebra Geom. \textbf{40} (1999), no.~1, 163 to 183.
+
+\bibitem{Gardner2002}
+R. J. Gardner,
+\emph{The Brunn-Minkowski inequality},
+Bull. Amer. Math. Soc. (N.S.) \textbf{39} (2002), no.~3, 355 to 405.
+
+\bibitem{Hensley1980}
+D. Hensley,
+\emph{Slicing convex bodies: bounds for slice area in terms of the body's covariance},
+Proc. Amer. Math. Soc. \textbf{79} (1980), no.~4, 619 to 625.
+
+\bibitem{Kanter1977}
+M. Kanter,
+\emph{Unimodality and dominance for symmetric random vectors},
+Trans. Amer. Math. Soc. \textbf{229} (1977), 65 to 85.
+
+\bibitem{KlartagLehec2024}
+B. Klartag and J. Lehec,
+\emph{Affirmative resolution of Bourgain's slicing problem using Guan's bound},
+arXiv:2412.15044 (2024).
+
+\bibitem{MeyerPajor1988}
+M. Meyer and A. Pajor,
+\emph{Sections of the unit ball of $L_p^n$},
+J. Funct. Anal. \textbf{80} (1988), no.~1, 109 to 123.
+
+\bibitem{MilmanPajor1989}
+V. D. Milman and A. Pajor,
+\emph{Isotropic position and inertia ellipsoids and zonoids of the unit ball of a normed $n$-dimensional space},
+in Geometric Aspects of Functional Analysis (1987 to 1988), Lecture Notes in Math., vol.~1376, Springer, Berlin, 1989, pp.~64 to 104.
+
+\bibitem{NayarTkocz2023}
+P. Nayar and T. Tkocz,
+\emph{Extremal sections and projections of certain convex bodies: a survey},
+in Harmonic Analysis and Convexity, Adv. Anal. Geom., vol.~9, De Gruyter, Berlin, 2023, pp.~343 to 390; arXiv:2210.00885.
+
+\bibitem{Schmuckenschlager1998}
+M. Schmuckenschl\"ager,
+\emph{Volume of intersections and sections of the unit ball of $\ell_p^n$},
+Proc. Amer. Math. Soc. \textbf{126} (1998), no.~5, 1527 to 1530.
+
+\bibitem{Schneider2014}
+R. Schneider,
+\emph{Convex Bodies: The Brunn-Minkowski Theory},
+2nd expanded ed., Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{Vaaler1979}
+J. D. Vaaler,
+\emph{A geometric inequality with applications to linear forms},
+Pacific J. Math. \textbf{83} (1979), no.~2, 543 to 553.
+
+\end{thebibliography}
+
+\end{document}

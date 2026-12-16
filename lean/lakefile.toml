@@ -1,0 +1,7 @@
+name = "vaaler_conjecture"
+version = "1.0.0"
+defaultTargets = ["VaalerConjecture"]
+
+[[lean_lib]]
+name = "VaalerConjecture"
+moreLeanArgs = ["-DwarningAsError=true"]

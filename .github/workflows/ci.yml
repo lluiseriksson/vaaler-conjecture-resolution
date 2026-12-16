@@ -1,0 +1,63 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: pip install --upgrade pip && pip install python-flint mpmath numpy pytest
+      - name: Run zero-float FLINT-Arb and exact rational verifier
+        run: python verify/verify_zero_float.py
+      - name: Run 55-digit mpmath high-precision check
+        run: python verify/hp_check.py
+      - name: Run adversarial pytest suite
+        run: pytest -v -W error tests/test_suite.py
+
+  lean4-pure-init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Check forbidden Lean tokens (0 sorry/admit/axiom/native_decide)
+        run: |
+          python3 -c '
+          import pathlib, re, sys
+          src = pathlib.Path("lean/VaalerConjecture.lean").read_text()
+          for tok in ["sorry", "admit", "native_decide", "unsafe", "implemented_by"]:
+              if re.search(r"\b" + tok + r"\b", src):
+                  print("FORBIDDEN TOKEN FOUND:", tok)
+                  sys.exit(1)
+          if re.search(r"^\s*axiom\b", src, re.M):
+              print("FORBIDDEN AXIOM DECLARATION FOUND")
+              sys.exit(1)
+          print("FORBIDDEN_TOKEN_CHECK_PASS")
+          '
+      - name: Build Lean 4.36.0 pure-Init formalization and audit axioms
+        working-directory: lean
+        run: |
+          lake build --wfail
+          lake env lean AuditAxioms.lean > audit_out.txt
+          cat audit_out.txt
+          python3 -c '
+          import pathlib, sys
+          txt = pathlib.Path("audit_out.txt").read_text()
+          for bad in ["sorryAx", "Classical.choice", "Lean.ofReduceBool", "Lean.trustCompiler"]:
+              if bad in txt:
+                  print("DISALLOWED AXIOM:", bad)
+                  sys.exit(1)
+          print("AXIOM_AUDIT_PASS")
+          '
+          lake env leanchecker --fresh VaalerConjecture
