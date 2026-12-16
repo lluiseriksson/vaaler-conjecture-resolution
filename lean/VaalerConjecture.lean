@@ -5,7 +5,7 @@
   Conjecture 6 and the Isotropic Section Conjecture.
 
   Author: Lluis Eriksson
-  Zero external dependencies (Init-only), zero sorry/admit/native_decide.
+  Zero external dependencies (Init-only), fully kernel-checked proofs only.
 -/
 
 namespace VaalerConjecture
